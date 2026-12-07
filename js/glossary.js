@@ -83,9 +83,11 @@ export function writeOut(parts, lang) {
     for (const m of text.matchAll(TOKEN)) {
       const hit = entryFor(m[0]);
       if (!hit || seen.has(hit.entry.term)) continue;
-      seen.add(hit.entry.term);
       const end = m.index + m[0].replace(/[.-]+$/, "").length;
       const after = text.slice(end);
+      // The tool's own name is a proper name: "PESTEL Challenger" stays whole.
+      if (/^\s+Challenger\b/.test(after)) continue;
+      seen.add(hit.entry.term);
       const before = text.slice(0, m.index);
       // Written out already: brackets right after it (here, or the span this function added before), or the
       // long form before it with the short one in brackets.

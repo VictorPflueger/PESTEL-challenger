@@ -36,8 +36,8 @@ const partInView = (page, id, part = "public") => page.evaluate(([id, part]) => 
   return { ok: document.activeElement === field && n.top >= area.top - 1 && n.bottom <= bottom + 1 && f.top >= area.top - 1, why: `${part} ${Math.round(n.top)} to ${Math.round(n.bottom)}, view ${Math.round(area.top)} to ${Math.round(bottom)}, field at ${Math.round(f.top)}` };
 }, [id, part]);
 const NOTICE = {
-  en: "Public information only: never enter confidential, personal or otherwise protected data. Your wording goes to Anthropic's API, under your own key and its terms.",
-  de: "Nur öffentliche Informationen: Geben Sie nie vertrauliche, personenbezogene oder anderweitig geschützte Daten ein. Ihre Formulierung geht an die API von Anthropic, unter Ihrem eigenen Schlüssel und dessen Bedingungen.",
+  en: "Public information only: never enter confidential, personal or otherwise protected data. Your wording goes to Anthropic's API (application programming interface), under your own key and its terms.",
+  de: "Nur öffentliche Informationen: Geben Sie nie vertrauliche, personenbezogene oder anderweitig geschützte Daten ein. Ihre Formulierung geht an die API (eine Programmierschnittstelle) von Anthropic, unter Ihrem eigenen Schlüssel und dessen Bedingungen.",
 };
 
 const t = await livePage(suite);
@@ -119,7 +119,7 @@ try {
   await p.fill(`#edit-${first.id}-text`, "Edited by the person: a steeper CO2 price path");
   await p.selectOption(`#edit-${first.id}-impact`, "5");
   await p.click(`[data-id="${first.id}"] .item-save`);
-  check(/Edited by you/.test(await text(p, `[data-id="${first.id}"] summary`)) && /steeper CO2 price path/.test(await text(p, `[data-id="${first.id}"] summary`)), "an edited AI factor shows the new words and says it was edited");
+  check(/Edited by you/.test(await text(p, `[data-id="${first.id}"] summary`)) && /steeper CO2( \([^)]*\))? price path/.test(await text(p, `[data-id="${first.id}"] summary`)), "an edited AI factor shows the new words and says it was edited");
   await p.click(`.vc-ring__cell[data-dim="${second.dimension}"]`);
   await p.click(`[data-id="${second.id}"] > details > summary`);
   await p.click(`[data-id="${second.id}"] .item-remove`);

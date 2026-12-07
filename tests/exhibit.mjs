@@ -54,6 +54,8 @@ const compound = (w) => {
 };
 const forShortForms = (html) => html
   .replace(/<span class="vc-header__brand">[\s\S]*?<\/span>[^<]*<\/span>/, "")
+  // The tool's name is a proper name, as on the report's cover; Vici's check would count its "PESTEL" (For Vici).
+  .replace(/PESTEL Challenger/g, "Challenger")
   .replace(/>([^<]+)</g, (m, text) => `>${text.replace(TOKEN, compound)}<`);
 const { autoAdvanceProblems } = await lib("advance.mjs");
 
