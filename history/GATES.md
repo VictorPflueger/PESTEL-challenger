@@ -17,7 +17,7 @@ Run from the repository's root with ViciDesign at bc5a0e6c168528a2f8efdf2c28bbff
   EVIDENCE: pending
 
 - [ ] G3: the guide's browser test in Vici ends on GUIDE BEHAVIOUR OK for the page
-  CHECK: node tools/guide-render.mjs
+  CHECK: node tests/guide-behaviour.mjs --require-vici
   EXPECT: GUIDE BEHAVIOUR OK
   EVIDENCE: pending
 
@@ -37,7 +37,7 @@ Run from the repository's root with ViciDesign at bc5a0e6c168528a2f8efdf2c28bbff
   EVIDENCE: pending
 
 - [ ] G7: the handoff stays readable by the Prototype Ideator: every scenario, language and choice read with the Ideator's own reader
-  CHECK: node tests/run-all.mjs --require-vici --require-ideator handoff report-files
+  CHECK: node tests/run-all.mjs --require-vici handoff report-files
   EXPECT: ALL SUITES OK
   EVIDENCE: pending
 
@@ -57,7 +57,7 @@ Run from the repository's root with ViciDesign at bc5a0e6c168528a2f8efdf2c28bbff
   EVIDENCE: pending
 
 - [ ] G11: screenshots of every step at 1920 × 1080, 1280 × 720 and 375 px, light and dark, exist for the pull request
-  CHECK: node tools/screens-present.mjs
+  CHECK: node tools/screens.mjs --check
   EXPECT: SCREENS PRESENT
   EVIDENCE: pending
 

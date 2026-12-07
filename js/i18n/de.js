@@ -639,7 +639,7 @@ export default {
   "summary.pdf": "Als PDF speichern",
   "summary.pdf.hint": "Wählen Sie „Als PDF speichern“ als Drucker.",
   "summary.html": "HTML-Datei",
-  "summary.json": "Übergabedatei (JSON)",
+  "summary.json": "Datei zur Übergabe (JSON)",
   "summary.ideator": "Aus diesem Bericht Prototyp-Ideen machen",
   "summary.ideator.hint": "Öffnet den Prototype Ideator in einem neuen Tab. Laden Sie zuerst die Übergabedatei herunter und legen Sie sie dort ab.",
   "summary.json.invalid": "Die Übergabedatei hat ihre Prüfung nicht bestanden und wurde nicht heruntergeladen. PDF und HTML-Datei sind davon nicht betroffen.",

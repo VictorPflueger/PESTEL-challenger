@@ -38,6 +38,7 @@ import { respondView } from "./views/respond.js";
 import { summaryView } from "./views/summary.js";
 import { claimNodes } from "./views/common.js";
 import { fillGuides } from "./guide_figures.js";
+import { writeOut } from "./glossary.js";
 
 const VIEWS = [startView, scanView, challengeView, assessView, respondView, summaryView];
 const LAST = R.STEPS.length - 1;
@@ -361,6 +362,8 @@ export function initPresenter() {
     stage.dataset.layout = view.layout || "split";
     stage.append(...view.exhibits);
     drawTurn(view.turn);
+    // Every short form written out where it first appears on the step (Vici's writing guideline).
+    writeOut([document.getElementById("claim"), stage, turnEl], getLang());
     for (const d of stage.querySelectorAll("details")) if (open.has(detailsKey(d))) d.open = true;
     if (same) { stage.scrollTop = scroll; stage.querySelectorAll(".exhibit-scroll").forEach((e, i) => { e.scrollTop = inner[i] || 0; }); } else stage.scrollTop = 0;
     if (focusKey) {

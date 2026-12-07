@@ -55,6 +55,7 @@ export function workView(ctx) {
   const abort = h("button", { type: "button", class: "vc-button vc-button--secondary work-abort", id: "btn-abort", on: { click: handlers.abort } }, icon("stop"), t("work.abort"));
   return {
     claim: claim(t(`work.title.${agent}`, { company: run.company.name }), t(`work.${agent}`), t(`agent.${agent}`)),
+    relation: t("panel.relation"),
     exhibits: [
       exhibit({ step: step + 1, n: 1, panel: t("panel.story"), caption: t("ex.work", { agent: t(`agent.${agent}`) }), source: t("src.work"), cls: "ex-story",
         body: h("div", { class: "work" },
@@ -110,6 +111,7 @@ export function stopView(ctx) {
   const back = h("button", { type: "button", class: "vc-button vc-button--ghost", id: "btn-back-sim", on: { click: handlers.backToSimulation } }, icon("chevron-left"), t("live.back"));
   return {
     claim: claim(w.title, t(run.scan || run.signals?.length ? "stop.lead" : "stop.lead.none")),
+    relation: t("panel.relation"),
     exhibits: [
       exhibit({ step: step + 1, n: 1, panel: t("panel.story"), caption: t("ex.stop"), source: t("src.stop", { spent: fmtCost(run.spend.eur) }), cls: "ex-story",
         body: h("div", { class: "stop" },

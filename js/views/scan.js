@@ -48,6 +48,7 @@ export function scanView(ctx) {
     : storyFoot(cta(t("next.challenge"), () => handlers.go(2)));
   return {
     claim: claim(title, lead, t("fig.pressure", { n: pressure })),
+    relation: t("panel.relation"),
     exhibits: [
       exhibit({ step: 2, n: 1, panel: t("panel.story"), caption: t("ex.scan", { dim: dimName(dim) }), source: t(run.research ? "src.scan.research" : "src.scan"), cls: "ex-story",
         body: [notices(run), signalList(run), dimensionPanel(run, 1, dim, editable ? { editing: ui.editing ?? null, handlers } : null), itemLegend(1)] }),

@@ -47,6 +47,7 @@ export function challengeView(ctx) {
   const live = issues.filter((i) => !run.undone?.has(i.id)).length;
   return {
     claim: claim(t(pressure > before ? "challenge.title.up" : pressure < before ? "challenge.title.down" : "challenge.title.same", { n: live, pressure, before }), t("challenge.lead"), t("fig.pressure", { n: pressure })),
+    relation: t("panel.relation"),
     exhibits: [
       exhibit({ step: 3, n: 1, panel: t("panel.story"), caption: tn("ex.challenge", issues.length), source: t("src.challenge"), cls: "ex-story",
         body: [

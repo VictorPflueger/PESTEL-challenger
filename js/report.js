@@ -451,7 +451,7 @@ function aboutPage(run, o, { page }) {
     h("p", {}, t("report.disclaimer")),
     h("p", {}, t("live.public")),
     h("p", {}, t("report.created", { name: APP.name, version: APP.version }), " ", link(APP.url, APP.url.replace(/^https:\/\//, "").replace(/\/$/, ""))),
-    h("p", {}, t("report.ideator"), " ", link(IDEATOR_URL, IDEATOR_URL.replace(/^https:\/\//, "").replace(/\/$/, ""))),
+    h("p", {}, t("report.ideator"), " ", link(IDEATOR_URL, h("span", { "data-vc-verbatim": "" }, IDEATOR_URL.replace(/^https:\/\//, "").replace(/\/$/, "")))),
     h("p", { class: "vc-byline" },
       h("span", { class: "vc-byline__label" }, t("byline.label")), " ",
       h("a", { class: "vc-byline__person", href: PROFILE.linkedin, rel: "author" },

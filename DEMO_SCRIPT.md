@@ -7,8 +7,8 @@ waterworks. Every figure below is the engine's; the guide's talk track quotes th
 
 - Open the live site in a fresh tab, full screen, at 1920 × 1080 or 1280 × 720. *How it works* opens by
   itself; `?guide=present` opens it straight on the talk track.
-- Close the guide with **Start**. Press **Play**, or use the right arrow or a clicker: Play stops wherever
-  you act, and Space pauses while you talk.
+- Close the guide with **Start**. Each step waits for your click, so talk as
+  long as you like.
 - No key is needed, and the simulation works offline.
 
 ## The five minutes
@@ -16,9 +16,9 @@ waterworks. Every figure below is the engine's; the guide's talk track quotes th
 | Time | Step | Say | Do and watch |
 | --- | --- | --- | --- |
 | 1 min | Point at the key figures | "Before anything runs, the engine has done the sums: €3.8m at stake a year, readiness 51, three of six dimensions under pressure." | Point at the four tiles, then at the team's list: three outside forces, rated by the team. |
-| 1 min | Start the agents, then open a dated signal | "The Scanner fills all six dimensions from the news, each with its source." | Click **Start the agents**. Open the seven signals and one of the nine factors in lilac: its basis, its source and the date it was read. |
-| 1 min | Challenge, then open Legal | "The Red team moves the heat plan to now, and legal comes under pressure." | Click **Challenge this analysis**. Five cards, each with its reason and an Undo. Click *Legal* in the ring: the heat plan is due by 31 December 2026, not in one to three years. Press Next: the risk matrix puts gas prices at number one. |
-| 1.5 min | At Respond, change one choice | "Mitigate the heat plan, watch overdue bills. Each choice moves the figures." | Press Next. The recommended responses are chosen. Switch gas prices to **Watch it**: the bar shows €2.9m and readiness 66. Switch back to the hedge, then click **Adopt these responses**. |
+| 1 min | Start the agents, then open a dated signal | "The Scanner fills all six dimensions from the news, each with its source." | Click **Start the agents**. Open the seven signals and one of the nine factors the AI added, marked with the sparkle: its basis, its source and the date it was read. |
+| 1 min | Challenge, then open Legal | "The Red team moves the heat plan to now, and legal comes under pressure." | Click **Challenge this analysis**. Five cards, each with its reason and an Undo. Click *Legal* in the ring: the heat plan is due by 31 December 2026, not in one to three years. Click **Next: what it could cost**: the risk matrix puts gas prices at number one. |
+| 1.5 min | At Respond, change one choice | "Mitigate the heat plan, watch overdue bills. Each choice moves the figures." | Click **Next: your decision**. The recommended responses are chosen. Switch gas prices to **Watch it**: the bar shows €2.9m and readiness 66. Switch back to the hedge, then click **Adopt these responses**. |
 | 0.5 min | Adopt, then save the PDF with its watch list | "Left at stake: €2.2m a year, readiness 72." | The tiles strike €3.8m, 51 and three of six through. Show the watch list, then **Save as PDF**, picking *Save as PDF* as the printer. |
 
 ## If something goes wrong

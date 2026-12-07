@@ -50,7 +50,7 @@ from and what changed. A copied file is byte for byte the source; an adapted fil
 | `css/app.css` | adapt | Sovereignty Assessment 2.0.0, `35c0dea` | Up to 1.0.1 the header, key figures and the strip under them; from 2.0.0 rewritten for Vici 2.0's `vc-screen`, so little of the source remains |
 | `index.html` | adapt | Data Quality Agent 2.2.0, `831f050` | The frame: header, tiles, sentence, byline, guide and, from 0.3.0, the live-run dialog; everything inside is this tool's own |
 | `tests/tokens.mjs` | adapt | Sovereignty Assessment 2.0.0, `35c0dea` | From 2.0.0 the shell's pairs name Vici 2.0's tokens (no soft merlot or lilac; the AI in the info tone); this tool's colour pairs are in `tests/lib/prototype.mjs` |
-| `tests/hexagon.mjs` | copy | Sovereignty Assessment 2.0.0, `35c0dea` | Unchanged; the tour of this tool's page is in `tests/lib/prototype.mjs` |
+| `tests/hexagon.mjs` | adapt | Sovereignty Assessment 2.0.0, `35c0dea` | From 2.0.0 Vici 2.0's Square Rule: the switch thumb and the ring's orbit as Vici's exceptions, and part 4 runs Vici's own shape check; the tour of this tool's page is in `tests/lib/prototype.mjs` |
 | `tests/lib/prototype.mjs` | adapt | Sovereignty Assessment 2.0.0, `35c0dea` | This tool's name, colour pairs, tour and page icon |
 | `tests/page-icon.mjs` | adapt | Sovereignty Assessment 2.0.0, `35c0dea` | No loading screen, since the page is drawn before any script runs; the website's card is compared once it exists |
 | `tests/run-all.mjs` | adapt | Sovereignty Assessment 2.0.0, `35c0dea` | This tool's suites; every flag goes to every suite; "ALL SUITES OK" only when all have run |

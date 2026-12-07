@@ -5,7 +5,10 @@ the plan Victor approved on 23 November 2026; this file records what the build f
 
 ## 1. Version
 
-Version 1.0.1, 25 November 2026: the fix for the first live run, which stopped at the Scanner on an answer
+Version 2.0.0, 7 December 2026: the same case rebuilt on Vici 2.0, copied whole from ViciDesign at
+bc5a0e6c168528a2f8efdf2c28bbffa9fde5f235 (section 3, "Decided while building 2.0.0"). The data, the engine's
+figures, the live run, the report and the handoff file are those of 1.0.1, byte for byte
+(`node tools/case-unchanged.mjs`). Version 1.0.1, 25 November 2026: the fix for the first live run, which stopped at the Scanner on an answer
 format the API refuses (section 8); nothing else changed. Version 1.0.0 (M5 Release), 24 November 2026: the
 release of the four milestones before it, tested for
 layout at four screen sizes, the keyboard alone and reduced motion, with the note a page opened from a
@@ -55,7 +58,7 @@ recommendations with PLAN.md on 23 November 2026.
 | ID | Decision | In use |
 |---|---|---|
 | D1 | Name and subtitle | "PESTEL Challenger"; the page title says "outside forces, put to the test" |
-| D2 | Icon | Vici's radar icon in a lilac hexagon, in the header and the page icon |
+| D2 | Icon | Vici's radar icon: bare in the 2.0 band, and in the lilac cell of the page icon, as the website's card draws it until the card moves to 2.0 |
 | D3 | Languages | English and German from version 0.1.0 |
 | D4 | Default setting and cap | Balanced and €0.50 |
 | D5 | Web research | Off by default, with a visible switch that recommends it |
@@ -100,7 +103,7 @@ Decided while building 0.3.0, each within the brief and the plan:
 | max_tokens | 8,000 for every step until Victor's runs measure what each needs (brief §5.4); near the cap a request drops to its step's minimum, 1,500 to 3,000, and the step says so |
 | The budget's worst case | A request's input at two characters a token plus 6,000 tokens for each search, and max_tokens in full as output, at list price. No request starts whose worst case would take the run past the cap |
 | The estimate | Each request rebuilt from its real prompt and the recorded runs' answer sizes at about three characters a token, since the 5.5 tokenizer counts about 30 percent more tokens than the old rule of four; each answer counted twice with thinking on; five searches of 4,000 tokens. The dialog gives a range, from the smallest recorded run to the largest plus one repair, and a time range at 80 to 180 output tokens a second on Haiku 5.5 and 40 to 100 on Sonnet 5.5, after one to three and two to five seconds. All of it is assumed until Victor's runs measure it |
-| The live screens | A live run has no address, so a reload ends it and Play stays off. While an agent works, its step shows the agent's role, what it does, the time, the spend against the cap, the requests and Abort. When the Red team, the Analyst and the Strategist are done, the run opens at Challenge, so the corrections and their Undo come before Assess and the decision (brief §6.2). A stop says why, keeps what is done, and offers to go on, with Thorough after a failed check, or back to the simulation; a key the API rejected is forgotten then, and the dialog asks for another. The dialog warns when the cap lies below the estimate's top, and more plainly below its bottom |
+| The live screens | A live run has no address, so a reload ends it. While an agent works, its step shows the agent's role, what it does, the time, the spend against the cap, the requests and Abort. When the Red team, the Analyst and the Strategist are done, the run opens at Challenge, so the corrections and their Undo come before Assess and the decision (brief §6.2). A stop says why, keeps what is done, and offers to go on, with Thorough after a failed check, or back to the simulation; a key the API rejected is forgotten then, and the dialog asks for another. The dialog warns when the cap lies below the estimate's top, and more plainly below its bottom |
 | The dialog at 1280 × 720 | Every part shows without scrolling, the estimate too, until a warning appears, as Vici's live-run dialog asks since ViciDesign#39: the link to the Console sits beside the key's label, the setting's legend beside its choice, and research's note takes one line. The note on Claude plans moved to the message for an account without credit, and to the README; the layout suite checks the fit at both sizes |
 | The person's edits | At Scan the person keeps, edits or removes each factor the Scanner added; removed ones stay listed under their dimension with Put back. The Scanner never changes a factor the person entered (brief §6.7) |
 | Clear everything | Empties the key, the form, the run and the decisions. Only the last run's measured cost and time stay in memory, so the dialog can say what a run in this tab cost |
@@ -131,7 +134,7 @@ Decided while building 1.0.0, each within the brief and the plan:
 
 | What | Decision |
 |---|---|
-| The version on screen | The start screen names the version ("Version 1.0.1") and says that every run ends in a report, from `APP.version` in `js/config.js`. `tests/docs.mjs` fails when the page's words, README, DESIGN, DATA_SOURCES or a demo script name another version or promise one to come |
+| The version on screen | The start screen names the version ("Version 2.0.0") and says that every run ends in a report, from `APP.version` in `js/config.js`. `tests/docs.mjs` fails when the page's words, README, DESIGN, DATA_SOURCES or a demo script name another version or promise one to come |
 | Opened from a file | Chrome and Edge run no module script from a file, so the page would stay blank. `index.html` holds a note in the stage, in both languages, which a CSS animation shows after two seconds and the program removes as it starts: open the web address, or serve the folder with `python3 -m http.server 8000`. Served, the note never shows (`tests/from-file.mjs`) |
 | The keyboard and the focus | `tests/access.mjs` runs a scenario and a live run with the keyboard alone and compares every stop of the Tab order focused and not, pixel by pixel. It found two faults in Vici's dialog, fixed there first (ViciDesign#42): with reduced motion the backdrop still faded in, and a body that scrolls and holds only text, such as the method dialog's, showed only the top edge of its focus ring |
 | Window sizes | AC-14 runs from 1920 × 1080 to 1280 × 720: the layout suite checks both ends in both themes and languages, and 1600 × 900 and 1366 × 768 between them |
@@ -152,8 +155,20 @@ Decided while building 1.0.0, each within the brief and the plan:
 | Stopped at the cap | The stop says "before the first request" only while none was sent; after one it says no step was done yet, and after a step, which one (N13) |
 | Long company names | The ring's centre steps a long name down in three sizes and leaves out the sector, so up to the form's 80 characters stay inside the cell at 1280 × 720. A name from a German-speaking country, however the form names it ("DE", "Bundesrepublik Deutschland", "Schweiz"), is marked German, so a browser with German hyphenation breaks a word too long for the cell at a syllable, on an English page too: "Commerz- / bank AG", not "Commerzb / ank AG". Which words are too long depends on the size, the font and the browser, so every such name carries the mark. A company's name is a proper name, which WCAG 3.1.2 exempts from marking its language either way (W3C, Understanding SC 3.1.2, read 2026-11-24); a French name with "Suisse" stays unmarked (R13, O3, O7, N15) |
 | Targets of 40 px | Every target takes 40 px each way, measured by the layout suite on buttons, links, disclosures and controls: Vici's segmented options, switches, sliders and the numbers' summary first fell short, fixed in Vici first (ViciDesign#47), and the tool's own disclosures and the Accept option reach 40 px the same way (R4) |
-| AI marks | A lilac AI tag stands on each of the Red team's cards, on each option the Strategist wrote (the recommended one carries "Recommended" in lilac) and beside the Summary's title, the Writer's headline; each says in its title what the agent wrote. Every AI figure says what it rests on: what a mitigation leaves reads "AI estimate from the range above", the Analyst's range over the options, and an advantage's upside "AI estimate from the factor and figures above"; the report says "from the Analyst's range" and "from the factor and the Analyst's figures" (R17, N9) |
-| The mode tag | The header's SIMULATION or LIVE tag takes focus only so the keyboard reaches its tooltip, which screen readers also read through `aria-describedby`. It starts nothing, so the 40 px rule for targets does not bind it; at 125 × 30 px it is above the 24 px of WCAG 2.5.8, and it keeps Vici's large tag (O4) |
+| AI marks | An AI tag (lilac until 1.0.1, blue with the sparkle from 2.0.0) stands on each of the Red team's cards, on each option the Strategist wrote (the recommended one carries "Recommended" in lilac) and beside the Summary's title, the Writer's headline; each says in its title what the agent wrote. Every AI figure says what it rests on: what a mitigation leaves reads "AI estimate from the range above", the Analyst's range over the options, and an advantage's upside "AI estimate from the factor and figures above"; the report says "from the Analyst's range" and "from the factor and the Analyst's figures" (R17, N9) |
+| The mode tag | The band's SIMULATION (the header's until 1.0.1) or LIVE tag takes focus only so the keyboard reaches its tooltip, which screen readers also read through `aria-describedby`. It starts nothing, so the 40 px rule for targets does not bind it; at 125 × 30 px it is above the 24 px of WCAG 2.5.8, and it keeps Vici's large tag (O4) |
+
+Decided while building 2.0.0, on Vici 2.0 (pin bc5a0e6), where these replace a 1.x row above:
+
+| What | Decision |
+|---|---|
+| The frame | Vici's exhibit screen: a band with SIMULATION or LIVE, the brand with the radar icon, the stepper and the actions; a claim whose mark holds its figure, with two to four key figures at the top right; numbered exhibits, each with one point and a source line, in a body that scrolls; the decision bar (`vc-turn`) below it; the byline in the foot. `tests/exhibit.mjs` checks every rule of it on every step |
+| No auto-advance | Play, its countdown and Space to play are gone. Each step waits for the button in the decision bar; the arrows, PageUp and PageDown move between steps already reached. `tests/idle.mjs` leaves every step idle for 30 s and fails on any change, with a planted timer as its control |
+| Short forms | `js/glossary.js` holds 27 terms with their long forms in both languages and their source; the page writes each out the first time it appears on a step, and `tests/exhibit.mjs` runs Vici's `shortFormProblems` on what is rendered |
+| AI colour | Vici 2.0's info colour with the sparkle marks what an agent wrote; the accent stays the person's |
+| Shapes | Vici 2.0's Square Rule: nothing round but a radio's dot, a switch's thumb, a spinner and the ring's orbit; `tests/hexagon.mjs` also runs Vici's own shape checks |
+| Storage | Only `js/lang.js` (the language) and Vici's own theme and frame scripts touch the browser's storage (`check-page --storage-allow js/lang.js`) |
+| Every page | `node tools/check-pages.mjs` runs Vici's `check-page` on every HTML file against the pinned commit |
 
 ## 4. Security policy and what is kept
 
@@ -207,7 +222,7 @@ with those as the registry.
 
 The tests need Node 22 and, for the browser suites, Playwright with Chromium: `npm install -g playwright`
 and `npx playwright install chromium`, then `NODE_PATH="$(npm root -g)" node tests/run-all.mjs`, which
-runs all thirty-seven suites and ends with "ALL SUITES OK"; `node tests/run-all.mjs engine layout` runs only
+runs all thirty-nine suites and ends with "ALL SUITES OK"; `node tests/run-all.mjs engine layout` runs only
 the suites named. From 0.2.0 the suites `scenarios` and `audit` prove the scenario checker and the fact
 audit, `presenter` plays every scenario in both languages, `views` checks the ring, the lists, the matrix
 and the strip on every screen, and `layout`, `hexagon`, `vici` and `i18n` look at every step. From 0.3.0 `guards` and `estimate` check

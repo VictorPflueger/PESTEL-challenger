@@ -1,3 +1,4 @@
+// Adapted from the Sovereignty Assessment 2.0.0 (35c0dea): from 2.0.0 the Square Rule and Vici's shape check.
 // Nothing in the app is round. Up to 1.x this was Vici's hexagon rule (what would be a circle was a
 // flat-top hexagon); from 2.0.0 it is Vici 2.0's Square Rule: boxes are square, only the parts Vici
 // allows are round, and part 4 runs Vici's own shape check, which also refuses polygon and hexagon

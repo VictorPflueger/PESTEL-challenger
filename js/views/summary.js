@@ -29,6 +29,7 @@ export function summaryView(ctx) {
   const figure = Object.values(values).map(String).filter((v) => v && /\d/.test(v)).sort((a, b) => headline.indexOf(a) - headline.indexOf(b)).find((v) => headline.includes(v)) || null;
   return {
     claim: claim(headline, t("summary.lead"), figure),
+    relation: t("panel.relation"),
     claimAi: run.summary ? aiMark(t("summary.ai")) : null,
     exhibits: [
       exhibit({ step: 6, n: 1, panel: t("panel.story"), caption: t("ex.report"), source: t(live ? "src.report.live" : "src.report"), cls: "ex-story ex-report",
