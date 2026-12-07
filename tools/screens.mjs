@@ -12,7 +12,7 @@ import { fileURLToPath } from "node:url";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = path.join(ROOT, "history", "screens-2.0");
 const STEPS = ["start", "scan", "challenge", "assess", "respond", "summary"];
-const SIZES = [{ w: 1920, h: 1080, scale: 1, full: false }, { w: 1280, h: 720, scale: 2, full: false }, { w: 375, h: 812, scale: 2, full: true }];
+const SIZES = [{ w: 1920, h: 1080, scale: 1, full: false }, { w: 1280, h: 720, scale: 2, full: false }, { w: 375, h: 812, scale: 2, full: false }];
 const THEMES = ["light", "dark"];
 const name = (s, theme, i) => `${s.w}-${theme}-${i + 1}-${STEPS[i]}.jpg`;
 
