@@ -26,7 +26,10 @@ export function summaryView(ctx) {
       h("span", { class: "vc-help", id: "save-run-note" }, t("summary.save.note"))) : null,
   ]);
   // The claim is the Writer's headline, its figures from the engine: the first of them takes the highlighter.
-  const figure = Object.values(values).map(String).filter((v) => v && /\d/.test(v)).sort((a, b) => headline.indexOf(a) - headline.indexOf(b)).find((v) => headline.includes(v)) || null;
+  // A figure counts only as a whole token, so "2" never marks the 2 of "2027"; the longest wins a tie.
+  const at = (v) => { const m = new RegExp(`(^|[^\\d.,])${v.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?!\\d|[.,]\\d)`).exec(headline); return m ? m.index + m[1].length : -1; };
+  const figure = Object.values(values).map(String).filter((v) => v && /\d/.test(v) && at(v) >= 0)
+    .sort((a, b) => at(a) - at(b) || b.length - a.length)[0] || null;
   return {
     claim: claim(headline, t("summary.lead"), figure),
     relation: t("panel.relation"),

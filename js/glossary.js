@@ -61,7 +61,7 @@ const writtenOut = (before, after) => {
 };
 
 // What Vici's check leaves out, and the long forms this function wrote.
-const SKIP = "script, style, code, pre, svg, q, blockquote, cite, [data-vc-verbatim], .sf-long";
+const SKIP = "script, style, code, pre, svg, q, blockquote, cite, [data-vc-verbatim], .sf-long, .run-lang";
 
 /**
  * Writes each short form of the glossary out where it first appears in the given parts of a step, in reading
@@ -70,11 +70,12 @@ const SKIP = "script, style, code, pre, svg, q, blockquote, cite, [data-vc-verba
  * or "KPI (…)", counts as its first appearance. Each long form goes in a span of its own (.sf-long), so a
  * second call on the same parts finds it there and adds nothing.
  */
-export function writeOut(parts, lang) {
+export function writeOut(parts, lang, { skip = null } = {}) {
+  const skipping = skip ? `${SKIP}, ${skip}` : SKIP;
   const seen = new Set();
   const queue = [];
   for (const root of parts.filter(Boolean)) {
-    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: (n) => (n.parentElement?.closest(SKIP) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT) });
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: (n) => (n.parentElement?.closest(skipping) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT) });
     for (let n = walker.nextNode(); n; n = walker.nextNode()) queue.push(n);
   }
   for (let i = 0; i < queue.length; i += 1) {

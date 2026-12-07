@@ -354,7 +354,7 @@ export function initPresenter() {
     const focusKey = active && (stage.contains(active) || turnEl.contains(active)) ? keyOf(active) : null;
     const same = lastStep === state.step;
     const scroll = same ? stage.scrollTop : 0;
-    const inner = same ? [...stage.querySelectorAll(".exhibit-scroll")].map((e) => e.scrollTop) : [];
+    const inner = same ? [...stage.querySelectorAll(".decide-list")].map((e) => e.scrollTop) : [];
     const open = same ? new Set([...stage.querySelectorAll("details[open]")].map(detailsKey)) : new Set();
     drawClaim(view, r);
     clear(stage);
@@ -363,9 +363,12 @@ export function initPresenter() {
     stage.append(...view.exhibits);
     drawTurn(view.turn);
     // Every short form written out where it first appears on the step (Vici's writing guideline).
-    writeOut([document.getElementById("claim"), stage, turnEl], getLang());
+    // The report is a document of its own, in the run's language, and goes out as PDF and HTML as shown.
+    writeOut([document.getElementById("claim"), stage, turnEl], getLang(), { skip: "#report" });
+    const reportEl = stage.querySelector("#report");
+    if (reportEl) writeOut([reportEl], reportLang(r, getLang()));
     for (const d of stage.querySelectorAll("details")) if (open.has(detailsKey(d))) d.open = true;
-    if (same) { stage.scrollTop = scroll; stage.querySelectorAll(".exhibit-scroll").forEach((e, i) => { e.scrollTop = inner[i] || 0; }); } else stage.scrollTop = 0;
+    if (same) { stage.scrollTop = scroll; stage.querySelectorAll(".decide-list").forEach((e, i) => { e.scrollTop = inner[i] || 0; }); } else stage.scrollTop = 0;
     if (focusKey) {
       const target = findByKey(focusKey);
       if (target && !target.disabled) target.focus({ preventScroll: true });
@@ -460,7 +463,7 @@ export function initPresenter() {
     if (changed && target >= 1) state.ui.dim = defaultDim(target);
     syncUrl();
     render();
-    announce.textContent = t("p.announce.step", { n: state.step + 1, total: LAST + 1, title: titleEl.textContent || "" });
+    announce.textContent = t("p.announce.step", { n: state.step + 1, total: LAST + 1, title: spoken(titleEl) });
     armAttention();
     if (focus) titleEl.focus({ preventScroll: true });
   }
@@ -498,7 +501,7 @@ export function initPresenter() {
     state.ui.dim = defaultDim(state.step);
     syncUrl();
     render();
-    announce.textContent = t("p.announce.step", { n: state.step + 1, total: LAST + 1, title: titleEl.textContent || "" });
+    announce.textContent = t("p.announce.step", { n: state.step + 1, total: LAST + 1, title: spoken(titleEl) });
     titleEl.focus({ preventScroll: true });
   }
 
@@ -661,6 +664,13 @@ export function initPresenter() {
   function startTimer() { stopTimer(); L.timer = setInterval(refreshWork, 1000); }
   function stopTimer() { clearInterval(L.timer); L.timer = 0; }
 
+  /** What a screen reader hears of an element: its words without the long forms the glossary added. */
+  function spoken(el) {
+    const copy = el.cloneNode(true);
+    copy.querySelectorAll(".sf-long").forEach((s) => s.remove());
+    return copy.textContent.replace(/\s+/g, " ").trim();
+  }
+
   /** The ring beside the live form, redrawn as the person types, without touching the form. */
   function refreshSide() {
     if (!isLive() || state.step !== 0) return;
@@ -668,6 +678,12 @@ export function initPresenter() {
     const view = viewFor({ run: run(), step: 0, reached: state.reached, ui: state.ui, handlers, lang: getLang(), today: today() });
     const ringNow = view.exhibits.find((e) => e.classList.contains("ex-ring"))?.querySelector(".exhibit-body");
     if (aside && ringNow) { clear(aside); aside.append(...ringNow.childNodes); }
+    // The claim and the ring's caption name the company as it is typed.
+    drawClaim(view, run());
+    const capNow = view.exhibits.find((e) => e.classList.contains("ex-ring"))?.querySelector("figcaption");
+    const cap = stage.querySelector(".ex-ring figcaption");
+    if (cap && capNow) cap.replaceWith(capNow);
+    writeOut([document.getElementById("claim"), stage.querySelector(".ex-ring")], getLang());
     // Each heading says what fills it: the person's lines, or the Scanner.
     for (const d of DIMENSIONS) {
       const help = document.getElementById(`${controlOf(`lines.${d}`)}-help`);
