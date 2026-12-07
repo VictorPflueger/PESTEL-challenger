@@ -19,7 +19,7 @@ Run from the repository's root with ViciDesign at bc5a0e6c168528a2f8efdf2c28bbff
 - [x] G3: the guide's browser test in Vici ends on GUIDE BEHAVIOUR OK for the page
   CHECK: node tests/guide-behaviour.mjs --require-vici
   EXPECT: GUIDE BEHAVIOUR OK
-  EVIDENCE: automatic-evidence=v1; definition-sha256=058e99312f1c38d678eaed766b40d8ef9f13a7ce8ab0f84e140f51bff0b0f8d7; exit=0; EXPECT=matched; output-sha256=e9800f4a9336f52009d8f37f4c0348a1bcebec933062d9d62ec17d9c10e185ed; output-bytes=2409; shell=/bin/sh; cwd=/home/user/PESTEL-challenger; path=3260e5e9e930/16 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=058e99312f1c38d678eaed766b40d8ef9f13a7ce8ab0f84e140f51bff0b0f8d7; exit=0; EXPECT=matched; output-sha256=5943bdb4846c48647f4dc3c78756eaf0e03e7e76ef79c57ff4ecfc70b2d555c0; output-bytes=2409; shell=/bin/sh; cwd=/home/user/PESTEL-challenger; path=3260e5e9e930/16 entries
 
 - [x] G4: the screen is an exhibit on every step, in both languages and both themes at 1280 × 720: band with SIMULATION or LIVE, stepper with the current step, h1 claim with a marked figure, two to four key figures at the top right, numbered exhibits each with a source line and at most one point, the decision bar wherever the person decides, the byline in the screen's foot
   CHECK: node tests/exhibit.mjs
@@ -34,12 +34,12 @@ Run from the repository's root with ViciDesign at bc5a0e6c168528a2f8efdf2c28bbff
 - [x] G6: the whole test suite passes against Vici 2.0, no suite skipped or deleted
   CHECK: node tests/run-all.mjs --require-vici
   EXPECT: ALL SUITES OK
-  EVIDENCE: automatic-evidence=v1; definition-sha256=e89cd89b84e26df139f6dd04302d23f52107b16d5e5474c5cb6af4b901cf2392; exit=0; EXPECT=matched; output-sha256=b7fdb56a1779e0f82b15b45f1f71842f341369c1c8fe8ba0be9d4cdfa5e4d8ef; output-bytes=220599; shell=/bin/sh; cwd=/home/user/PESTEL-challenger; path=3260e5e9e930/16 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=e89cd89b84e26df139f6dd04302d23f52107b16d5e5474c5cb6af4b901cf2392; exit=0; EXPECT=matched; output-sha256=cb0a7ce201d89cb7a44be3702d77a56d7c28dfaaf5d3ad465a7d7a46e02eb118; output-bytes=220556; shell=/bin/sh; cwd=/home/user/PESTEL-challenger; path=3260e5e9e930/16 entries
 
 - [x] G7: the handoff stays readable by the Prototype Ideator: every scenario, language and choice read with the Ideator's own reader
   CHECK: node tests/run-all.mjs --require-vici handoff report-files
   EXPECT: 2 named suites passed
-  EVIDENCE: automatic-evidence=v1; definition-sha256=0ee2f8976ec013c5b896c00b24adc7bbcdadda1a68e8fd7faaf84503d6ddf2d1; exit=0; EXPECT=matched; output-sha256=181822b5e146126db95ad2df0fde535520607b6523be3d75602b05d40733ba05; output-bytes=48850; shell=/bin/sh; cwd=/home/user/PESTEL-challenger; path=3260e5e9e930/16 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=0ee2f8976ec013c5b896c00b24adc7bbcdadda1a68e8fd7faaf84503d6ddf2d1; exit=0; EXPECT=matched; output-sha256=2e96867f1043a0ad7914918a83c3ee12cff4c436a0b02318b65315d6b8be5d36; output-bytes=48850; shell=/bin/sh; cwd=/home/user/PESTEL-challenger; path=3260e5e9e930/16 entries
 
 - [x] G8: the case is unchanged: the engine's golden cases, the scenarios and the shared byte-identical files equal the 1.0.1 release
   CHECK: node tools/case-unchanged.mjs
@@ -67,8 +67,8 @@ Run from the repository's root with ViciDesign at bc5a0e6c168528a2f8efdf2c28bbff
 - [x] G13: the partner review's verdict is "ready" with nothing on its fix list (history/REVIEW-2.0.md)
   EVIDENCE: 2026-12-07, history/REVIEW-2.0.md section Partner review: verdict ready, fix list empty
 
-- [ ] G14: the pull request's CI is green
-  EVIDENCE: pending
+- [x] G14: the pull request's CI is green
+  EVIDENCE: 2026-12-07, PR #7 at 0ff1b3f: tests workflow success (actions runs 47922485500 and 47922469706)
 
 - [ ] G15: after the merge, https://victorpflueger.github.io/PESTEL-challenger/ serves version 2.0.0 and the live-site workflow passes
   EVIDENCE: pending
