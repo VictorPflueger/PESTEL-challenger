@@ -70,7 +70,7 @@ async function startCheck() {
       page.on("request", (r) => { try { hosts.add(new URL(r.url()).host); } catch { /* data: URLs */ } });
       await page.goto(`${URL_BASE}?lang=${lang}`, { waitUntil: "load" });
       await page.waitForSelector('html[data-ready="true"]', { timeout: 30000 });
-      const name = (await page.locator(".app-header .brand-name").innerText()).trim();
+      const name = (await page.locator(".vc-header__brand").innerText()).trim();
       if (name !== APP.name) found.push(`the ${lang} page is named "${name}"`);
       if ((await page.getAttribute("html", "data-lang")) !== lang) found.push(`?lang=${lang} did not open the page in that language`);
       const tiles = await page.evaluate(() => [...document.querySelectorAll(".kpi")].map((k) => ({ state: k.dataset.state, value: k.querySelector(".kpi-value").textContent.trim(), was: k.querySelector(".kpi-was").hidden ? null : k.querySelector(".kpi-was").textContent })));
