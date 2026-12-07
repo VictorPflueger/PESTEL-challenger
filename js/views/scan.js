@@ -5,7 +5,7 @@
 
 import { h } from "../dom.js";
 import { t, tn } from "../i18n/index.js";
-import { head, cta, yourTurn, storyFoot, icon, sourceLink, withNotice } from "./common.js";
+import { claim, exhibit, cta, yourTurn, storyFoot, icon, sourceLink, withNotice } from "./common.js";
 import { ring, dimensionPanel, itemLegend } from "../hexagon.js";
 import { dimName } from "../plain.js";
 import * as R from "../run.js";
@@ -27,7 +27,7 @@ export function signalList(run) {
 
 /** What a live run's person should know at Scan: research switched off, or no signal the Scout could back. */
 function notices(run) {
-  return (run.notices || []).map((key) => h("p", { class: "vc-alert vc-alert--info live-notice", role: "note" }, icon("info"), h("span", {}, t(key))));
+  return (run.notices || []).map((key) => h("p", { class: "vc-alert vc-alert--neutral live-notice", role: "note" }, icon("info"), h("span", {}, t(key))));
 }
 
 export function scanView(ctx) {
@@ -42,17 +42,19 @@ export function scanView(ctx) {
   const editable = live && ctx.reached === 1 && !run.working;
   const title = t("scan.title", { added, pressure });
   const lead = run.research ? t("scan.lead.research", { n: (run.signals || []).length }) : t(live ? "scan.lead.live" : "scan.lead.none");
-  const go = cta(t("scan.cta"), handlers.challenge, { attention: !ctx.play.on });
-  const action = ctx.reached === 1
+  const go = cta(t("scan.cta"), handlers.challenge, { attention: true });
+  const turn = ctx.reached === 1
     ? yourTurn(t(editable ? "scan.turn.live" : "scan.turn"), live ? withNotice(go) : go)
-    : storyFoot(ctx.play, cta(t("next.challenge"), () => handlers.go(2)));
+    : storyFoot(cta(t("next.challenge"), () => handlers.go(2)));
   return {
-    story: [
-      head(title, lead),
-      h("div", { class: "panel" }, notices(run), signalList(run), dimensionPanel(run, 1, dim, editable ? { editing: ui.editing ?? null, handlers } : null), itemLegend(1)),
-      action,
+    claim: claim(title, lead, t("fig.pressure", { n: pressure })),
+    relation: t("panel.relation"),
+    exhibits: [
+      exhibit({ step: 2, n: 1, panel: t("panel.story"), caption: t("ex.scan", { dim: dimName(dim) }), source: t(run.research ? "src.scan.research" : "src.scan"), cls: "ex-story",
+        body: [notices(run), signalList(run), dimensionPanel(run, 1, dim, editable ? { editing: ui.editing ?? null, handlers } : null), itemLegend(1)] }),
+      exhibit({ step: 2, n: 2, panel: t("panel.ring"), caption: t("ex.ring", { company: run.company.name }), source: t("src.ring"), cls: "ex-ring",
+        body: ring(run, 1, { selected: dim, onSelect: handlers.setDim }) }),
     ],
-    side: ring(run, 1, { selected: dim, onSelect: handlers.setDim }),
-    sideLabel: t("ring.choose", { dim: dimName(dim) }),
+    turn,
   };
 }

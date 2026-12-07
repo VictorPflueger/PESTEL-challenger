@@ -3,13 +3,13 @@
 // other two scenarios in the light theme), and at 1600 × 900 and 1366 × 768 between them (the default
 // scenario, light, both languages), as it opens and again with every closed part of the stage opened
 // (factor items, signals, the tables behind the risk matrix and the horizon strip),
-//   fit       no sideways scroll, and the page fits the screen without scrolling (a long list scrolls
-//             inside its panel); no panel scrolls sideways, and the risk matrix and the horizon strip keep
+//   fit       no sideways scroll, and the page fits the screen without scrolling (the exhibits scroll
+//             inside Vici's body); no exhibit scrolls sideways, and the risk matrix and the horizon strip keep
 //             to their own width with their numbers open;
 //   whole     no text is cut to an ellipsis or clipped by its box;
-//   header    the brand, the actions and the four figures don't overlap, every figure keeps its name, the
-//             actions keep one row, every figure's value keeps one line, and at 1920 the four figures
-//             stand at the top right, beside the name and its actions;
+//   header    the band's name, SIMULATION, steps and actions, the claim and the four figures don't overlap,
+//             every figure keeps its name, the actions keep one row, every figure's value keeps one line,
+//             and at 1920 the four figures stand at the top right of the head, beside the claim;
 //   targets   every button, link, disclosure and control is at least 40 px high and wide (a segmented
 //             option's radio, a switch, a slider, a checkbox and a choice at Respond counted by their target);
 //   contrast  every piece of text reaches 4.5:1 against its background (3:1 when large);
@@ -41,7 +41,7 @@ const measure = (page, { dialog = false } = {}) => page.evaluate((inDialog) => {
   const doc = document.documentElement;
   const out = { sideways: doc.scrollWidth > doc.clientWidth, tall: doc.scrollHeight > doc.clientHeight + 1, cut: [], overlap: [], small: [], faint: [] };
   // a panel that scrolls sideways, or a figure laid out wider than itself (a table it holds must scroll in its wrap)
-  out.wide = [...document.querySelectorAll("#stage .panel, #stage .vc-risk, #stage .vc-horizon")].filter((e) => visible(e) && e.scrollWidth > e.clientWidth + 1).map((e) => `${[...e.classList].join(".")} ${e.scrollWidth}px in ${e.clientWidth}px`);
+  out.wide = [...document.querySelectorAll("#stage, #stage .vc-exhibit, #stage .vc-risk, #stage .vc-horizon")].filter((e) => visible(e) && e.scrollWidth > e.clientWidth + 1).map((e) => `${[...e.classList].join(".")} ${e.scrollWidth}px in ${e.clientWidth}px`);
   // whole: an ellipsis, a line clamp, or text wider or taller than a box that hides its overflow
   for (const el of document.querySelectorAll("body *")) {
     if (!visible(el) || !el.textContent.trim() || outside(el)) continue;
@@ -51,8 +51,8 @@ const measure = (page, { dialog = false } = {}) => page.evaluate((inDialog) => {
     if (s.webkitLineClamp && s.webkitLineClamp !== "none") out.cut.push(`line clamp: ${el.textContent.trim().slice(0, 40)}`);
     if (hides && !el.classList.contains("vc-visually-hidden") && !el.closest(".vc-visually-hidden") && (el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1) && el.children.length === 0) out.cut.push(`clipped: ${el.textContent.trim().slice(0, 40)}`);
   }
-  // header: the three parts and the four tiles never overlap
-  const parts = [".brand", ".header-actions", ...[...document.querySelectorAll(".kpi")].map((k) => `#${k.id}`)].map((sel) => [sel, document.querySelector(sel).getBoundingClientRect()]);
+  // band and head: the name, SIMULATION, the steps, the actions, the claim and the four tiles never overlap
+  const parts = [".vc-header__brand", ".mode-tag", "#steps", ".vc-header__actions", "#claim", ...[...document.querySelectorAll(".kpi")].map((k) => `#${k.id}`)].map((sel) => [sel, document.querySelector(sel).getBoundingClientRect()]);
   for (let i = 0; i < parts.length; i++) for (let j = i + 1; j < parts.length; j++) {
     const [a, ra] = parts[i]; const [b, rb] = parts[j];
     if (ra.left < rb.right - 0.5 && rb.left < ra.right - 0.5 && ra.top < rb.bottom - 0.5 && rb.top < ra.bottom - 0.5) out.overlap.push(`${a} and ${b}`);
@@ -103,7 +103,7 @@ const measure = (page, { dialog = false } = {}) => page.evaluate((inDialog) => {
   }
   out.tiles = [...document.querySelectorAll(".kpi .vc-stat__label")].map((l) => l.textContent.trim());
   // header: the actions stand in one row (items whose middles lie within 12 px of each other share a row)
-  const middles = [...document.querySelectorAll(".header-actions > *")].filter(visible).map((e) => { const r = e.getBoundingClientRect(); return (r.top + r.bottom) / 2; }).sort((a, b) => a - b);
+  const middles = [...document.querySelectorAll(".vc-header__actions > *")].filter(visible).map((e) => { const r = e.getBoundingClientRect(); return (r.top + r.bottom) / 2; }).sort((a, b) => a - b);
   out.actionRows = middles.reduce((n, m, i) => n + (i && m - middles[i - 1] > 12 ? 1 : 0), middles.length ? 1 : 0);
   // and each figure's value keeps one line: the old value beside the new one, the new one on a single line
   out.wrapped = [...document.querySelectorAll(".kpi")].filter((k) => {
@@ -111,10 +111,12 @@ const measure = (page, { dialog = false } = {}) => page.evaluate((inDialog) => {
     const lines = new Set([...now.getClientRects()].map((r) => Math.round(r.top))).size > 1;
     return lines || (!was.hidden && was.getBoundingClientRect().bottom <= now.getBoundingClientRect().top + 1);
   }).map((k) => k.querySelector(".vc-stat__label").textContent.trim());
-  // where the four figures stand: beside the name and its actions (top right) or in a row of their own
+  // where the four figures stand: Vici 2.0's head, at the top right beside the claim, under the band, up to
+  // the page's gutter
   const kpis = document.querySelector(".kpis").getBoundingClientRect();
-  const left = Math.max(document.querySelector(".brand").getBoundingClientRect().right, document.querySelector(".header-actions").getBoundingClientRect().right);
-  out.topRight = kpis.left >= left - 0.5 && kpis.top < document.querySelector(".brand").getBoundingClientRect().bottom && Math.abs(doc.clientWidth - kpis.right) < 40;
+  const claim = document.getElementById("claim").getBoundingClientRect();
+  const band = document.querySelector(".app-band").getBoundingClientRect();
+  out.topRight = kpis.left >= claim.right - 0.5 && kpis.top < claim.bottom && kpis.top >= band.bottom - 0.5 && Math.abs(doc.clientWidth - kpis.right) <= 48;
   // An open dialog: inside the window, its body not scrolling sideways, its footer (the start button and the
   // AI notice) in view.
   const open = document.querySelector("dialog[open]");
@@ -143,7 +145,7 @@ async function summaryProblems(page) {
     const sheet = new CSSStyleSheet();
     sheet.replaceSync(".report, .report * { hyphens: manual !important; }");
     document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
-    const wide = [...document.querySelectorAll("#stage .panel, #report .vc-report__page, #report .vc-risk, #report .vc-horizon")]
+    const wide = [...document.querySelectorAll("#stage, #stage .vc-exhibit, #report .vc-report__page, #report .vc-risk, #report .vc-horizon")]
       .filter((e) => e.scrollWidth > e.clientWidth + 1).map((e) => `${[...e.classList].join(".")} ${e.scrollWidth}px in ${e.clientWidth}px`);
     document.adoptedStyleSheets = document.adoptedStyleSheets.filter((x) => x !== sheet);
     return wide;
@@ -158,10 +160,10 @@ async function summaryProblems(page) {
 {
   const { context, page } = await openTool(browser, { base: server.base, query: "?guide=0" });
   await page.evaluate(() => {
-    const p = document.querySelector(".story-lead");
+    const p = document.getElementById("claim-sub");
     p.style.cssText = "white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:120px";
     document.querySelector(".lang-option").style.cssText = "min-width:0;height:20px;padding:0;--_h:20px";
-    document.querySelector(".brand").style.cssText = "position:relative;left:1500px";
+    document.querySelector(".vc-header__brand").style.cssText = "position:relative;left:1500px";
     // A segmented option back to its 32 px label: its radio no longer reaches into the control's padding.
     document.querySelector(".vc-segmented input").style.setProperty("inset", "0", "important");
   });
@@ -174,7 +176,7 @@ async function summaryProblems(page) {
   const { context, page } = await openTool(browser, { base: server.base, query: "?guide=0&step=5" });
   await page.waitForSelector('#stage[data-step="summary"]');
   await page.evaluate(() => {
-    document.querySelector(".mode-tag").style.minWidth = "900px";
+    const actions = document.querySelector(".vc-header__actions"); actions.style.flexWrap = "wrap"; actions.style.maxWidth = "300px";
     const k = document.querySelector("#kpi-stake"); k.style.maxWidth = "190px"; k.style.minWidth = "0";
     k.querySelector(".vc-stat__value").style.whiteSpace = "normal";
   });
@@ -260,7 +262,7 @@ for (const { width, height, theme, lang, sc } of RUNS) {
       await page.goto(`${server.base}?guide=0&lang=${lang}&scenario=${sc}&step=3`);
       await page.waitForSelector('#stage[data-step="assess"]');
       const inView = await page.evaluate(() => {
-        const panel = document.querySelector(".assess-panel").getBoundingClientRect();
+        const panel = document.getElementById("stage").getBoundingClientRect(); // Vici 2.0: the body's visible part
         return [".matrix .vc-risk__grid", ".matrix .vc-risk__key", ".strip .vc-horizon__lanes"].every((q) => { const r = document.querySelector(q).getBoundingClientRect(); return r.top >= panel.top - 0.5 && r.bottom <= panel.bottom + 0.5; });
       });
       if (!inView) bad.fit.push("assess: the matrix, its key or the horizon strip lies outside the view");
@@ -276,7 +278,7 @@ for (const { width, height, theme, lang, sc } of RUNS) {
       for (let i = 0; i < n; i += 1) {
         await page.click(`.decide-item >> nth=${i}`);
         const below = await page.evaluate(() => {
-          const bar = document.querySelector(".turn-bar").getBoundingClientRect().top;
+          const bar = Math.min(document.getElementById("turn").getBoundingClientRect().top, document.getElementById("stage").getBoundingClientRect().bottom);
           return [...document.querySelectorAll(".option")].filter((o) => o.getBoundingClientRect().bottom > bar + 0.5).map((o) => o.querySelector(".option-kind").textContent.trim());
         });
         for (const b of below) bad.fit.push(`respond, factor ${i + 1}: ${b} lies under the bar`);

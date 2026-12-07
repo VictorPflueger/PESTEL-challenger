@@ -250,7 +250,7 @@ export function dimensionPanel(run, step, dimension, live = null) {
   ];
   if (s.status) head.push(h("p", { class: "vc-framework__states" },
     h("span", { class: "vc-tag vc-tag--sm vc-framework__state vc-framework__state--status" }, icon(STATE_ICON[s.status]), t(`state.${s.status}.long`))));
-  return h("div", { class: "vc-framework vc-framework--1 dim-panel" },
+  return h("div", { class: "vc-framework fw-one dim-panel" },
     h("section", { class: "vc-framework__area", "data-status": s.status || undefined, "aria-labelledby": "dim-title" },
       h("header", { class: "vc-framework__head" }, head),
       factors.length

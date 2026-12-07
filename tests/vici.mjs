@@ -4,7 +4,8 @@
 // live run (aiNoticeProblems), names rather than record ids (recordIdProblems) and the report a run ends in
 // (reportProblems). They run on the page,
 // on every string of both languages and on the documents. Also the page's frame from Vici's brief:
-// SIMULATION in the header, one sentence and the byline under it, and the four key figures in order.
+// SIMULATION and the steps in the band, the claim with the brief's sentence under it, the byline in the foot,
+// and the four key figures in order.
 // From 0.2.0 the same writing and record-id checks run on every text of the three scenarios in both
 // languages and on every step's rendered screen, where Vici's framework and risk-matrix checks run too
 // (tests/lib/screens.mjs renders them in Chromium).
@@ -86,12 +87,16 @@ const r = recordIdProblems(html, ids);
 check(!r.length, `index.html shows no record id${r.length ? `: ${r.join("; ")}` : ""}`);
 
 // ---- the frame of Vici's brief ----------------------------------------------------------------------
-const header = (html.match(/<header class="app-header">([\s\S]*?)<\/header>\s*<div class="intro">/) || [])[1] || "";
-check(/>SIMULATION</.test(header), "SIMULATION stands in the header");
-check(/data-vc-guide-open="guide-en"[^>]*>[\s\S]*?How it works/.test(header) && /data-vc-theme-toggle/.test(header) && /lang-switch/.test(header), "the header holds How it works, the theme toggle and EN | DE");
-check(/<div class="intro">\s*<p class="intro-text"[^>]*>[^<]+<\/p>\s*<p class="vc-byline">/.test(html), "one sentence and the byline stand right under the header");
-check(EN["intro.sentence"] === "AI agents complete a PESTEL analysis, challenge it, put a figure on each outside force and propose what to do or watch. The simulation uses fictional companies; a live run uses your company and your Claude key.", "the sentence under the header is the brief's (§8)");
-check(/vc-cell--lilac[^>]*><span class="vc-icon vc-icon--radar">/.test(header), "the radar icon stands in a lilac hexagon (D2)");
+// Vici 2.0's screen (vc-screen): the band holds the name with the card's icon, SIMULATION, the run's steps,
+// How it works, the theme and the language; the head the claim with the sentence under it and the four
+// key figures; the byline closes the page in the foot.
+const header = (html.match(/<header class="vc-header app-band">([\s\S]*?)<\/header>\s*<main class="vc-screen__main"/) || [])[1] || "";
+check(/>SIMULATION</.test(header), "SIMULATION stands in the band");
+check(/<ol class="vc-stepper[^"]*" id="steps"/.test(header), "the run's steps stand in the band as Vici's stepper");
+check(/data-vc-guide-open="guide-en"[^>]*>[\s\S]*?How it works/.test(header) && /data-vc-theme-toggle/.test(header) && /lang-switch/.test(header), "the band holds How it works, the theme toggle and English | Deutsch");
+check(/<section class="vc-screen__head"[^>]*>\s*<div class="claim" id="claim">\s*<h1 class="vc-claim"[^>]*>[\s\S]*?<\/h1>\s*<p class="claim-sub" id="claim-sub" data-i18n="intro.sentence">[^<]+<\/p>/.test(html), "the claim opens the head with the brief's sentence under it");
+check(/<footer class="vc-screen__foot">\s*<p class="vc-byline">/.test(html) && html.lastIndexOf('class="vc-byline"') > html.lastIndexOf("</main>"), "the byline stands at the end of the page, in the foot");
+check(/<span class="vc-header__brand"><span class="vc-icon vc-icon--radar" aria-hidden="true"><\/span>PESTEL Challenger<\/span>/.test(header), "the radar icon, the card's, stands beside the name (Vici 2.0 draws it without the 1.x hexagon)");
 
 // ---- every string, in both languages ----------------------------------------------------------------
 for (const [lang, dict] of [["en", EN], ["de", DE]]) {

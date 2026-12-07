@@ -20,7 +20,7 @@ export const COLOUR_PAIRS = [
   ["The stage: title, lead and the six names on the page", "text", "bg", "text"],
   ["The stage: the version note and each dimension's question", "text-muted", "bg", "text"],
   ["A key figure that waits: its \"…\" and what it waits for", "text-muted", "surface", "text"],
-  ["The pressed language: its word on the soft merlot tint", "on-accent-soft", "accent-soft", "text"],
+  ["The pressed language: its word on the ink fill", "on-accent", "accent", "text"],
   ["The mode tag: SIMULATION on its plain tint", "neutral-text", "neutral-bg", "text"]
 ];
 
@@ -33,7 +33,7 @@ export const COLOUR_PAIRS = [
 export const SEPARATIONS = [
   ["Under pressure (danger) vs to watch (warning)", "danger-solid", "warning-text"],
   ["Under pressure vs responded to (success)", "danger-solid", "success-solid"],
-  ["The AI (lilac) vs you (merlot)", "feature-solid", "accent"]
+  ["The AI (info) vs you (merlot)", "info-solid", "accent"]
 ];
 
 /**

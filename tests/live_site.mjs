@@ -82,7 +82,7 @@ async function startCheck() {
       const walked = [];
       const step = async () => walked.push(await page.$eval("#stage", (s) => s.dataset.step));
       await step();
-      for (const [button, to] of [["#btn-cta", "scan"], ["#btn-cta", "challenge"], ["#btn-next", "assess"], ["#btn-next", "respond"], ["#btn-cta", "summary"]]) {
+      for (const [button, to] of [["#btn-cta", "scan"], ["#btn-cta", "challenge"], ["#btn-cta", "assess"], ["#btn-cta", "respond"], ["#btn-cta", "summary"]]) {
         await page.click(button);
         await page.waitForSelector(`#stage[data-step="${to}"]`, { timeout: 10000 });
         await step();

@@ -38,7 +38,7 @@ function marker(x, largest, { residual = false, horizon = true } = {}) {
   return h("span", {
     class: ["vc-risk__marker", size ? `vc-risk__marker--${size}` : "", residual ? "vc-risk__marker--residual" : ""],
     role: "img",
-    "aria-label": horizon ? words : words,
+    "aria-label": words,
     title: words,
     "data-impact": String(residual ? x.residual.impact : x.f.impact),
     "data-likelihood": String(residual ? x.residual.likelihood : x.f.likelihood),
@@ -88,7 +88,7 @@ export function riskMatrix(run, { table: mode = "details", idPrefix = "" } = {})
   const sizes = list.some((x) => x.fig.expected !== null);
   const key = h("ul", { class: "vc-risk__key" },
     ["low", "medium", "high", "critical"].map((b) => h("li", { "data-band": b }, t(`matrix.band.${b}`))),
-    sizes ? [h("li", { "data-size": "sm" }, t("matrix.size.sm", { money: money(largest / 3, lang) })), h("li", { "data-size": "lg" }, t("matrix.size.lg", { money: money((2 * largest) / 3, lang) }))] : null,
+    sizes ? [h("li", { "data-size": "sm" }, t("matrix.size.sm", { money: money(largest / 3, lang) })), h("li", { "data-size": "md" }, t("matrix.size.md", { from: money(largest / 3, lang), to: money((2 * largest) / 3, lang) })), h("li", { "data-size": "lg" }, t("matrix.size.lg", { money: money((2 * largest) / 3, lang) }))] : null,
     residuals.length ? h("li", { class: "key-residual" }, t("matrix.key.residual")) : null);
 
   const table = numbers(t(mode === "open" ? "matrix.numbers.open" : "matrix.numbers"),

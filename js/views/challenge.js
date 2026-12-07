@@ -4,7 +4,7 @@
 
 import { h } from "../dom.js";
 import { t, tn } from "../i18n/index.js";
-import { head, cta, storyFoot, icon, sourceLink, aiMark } from "./common.js";
+import { claim, exhibit, cta, storyFoot, icon, sourceLink, aiMark } from "./common.js";
 import { ring, dimensionPanel, uncheckedTag } from "../hexagon.js";
 import { issueType, correctionWords, dimName, confidenceName } from "../plain.js";
 import * as R from "../run.js";
@@ -46,13 +46,16 @@ export function challengeView(ctx) {
   const before = Object.values(R.dimensionStates(run, 1)).filter((s) => s.status === "pressure").length;
   const live = issues.filter((i) => !run.undone?.has(i.id)).length;
   return {
-    story: [
-      head(t(pressure > before ? "challenge.title.up" : pressure < before ? "challenge.title.down" : "challenge.title.same", { n: live, pressure, before }), t("challenge.lead")),
-      h("div", { class: "panel" },
-        h("ol", { class: "issues" }, issues.map((i) => issueCard(i, run, scanned, handlers))),
-        h("details", { class: "dim-details" }, h("summary", {}, t("challenge.factors", { dim: dimName(ui.dim) })), dimensionPanel(run, 2, ui.dim))),
-      storyFoot(ctx.play, cta(t("next.assess"), () => handlers.go(3))),
+    claim: claim(t(pressure > before ? "challenge.title.up" : pressure < before ? "challenge.title.down" : "challenge.title.same", { n: live, pressure, before }), t("challenge.lead"), t("fig.pressure", { n: pressure })),
+    relation: t("panel.relation"),
+    exhibits: [
+      exhibit({ step: 3, n: 1, panel: t("panel.story"), caption: tn("ex.challenge", issues.length), source: t("src.challenge"), cls: "ex-story",
+        body: [
+          h("ol", { class: "issues" }, issues.map((i) => issueCard(i, run, scanned, handlers))),
+          h("details", { class: "dim-details" }, h("summary", {}, t("challenge.factors", { dim: dimName(ui.dim) })), dimensionPanel(run, 2, ui.dim))] }),
+      exhibit({ step: 3, n: 2, panel: t("panel.ring"), caption: t("ex.ring", { company: run.company.name }), source: t("src.ring"), cls: "ex-ring",
+        body: ring(run, 2, { selected: ui.dim, onSelect: handlers.setDim }) }),
     ],
-    side: ring(run, 2, { selected: ui.dim, onSelect: handlers.setDim }),
+    turn: storyFoot(cta(t("next.assess"), () => handlers.go(3))),
   };
 }

@@ -4,9 +4,9 @@ AI agents complete a PESTEL analysis, challenge it, put a figure on each outside
 
 <https://victorpflueger.github.io/PESTEL-challenger/>
 
-Version 1.0.1 runs the agents live on your own company with your own Claude API key; without a key it
+Version 2.0.0, rebuilt on Vici 2.0, runs the agents live on your own company with your own Claude API key; without a key it
 plays three recorded runs on fictional companies, in English and German: a shipping line, a maker of
-industrial drives and a municipal utility. The key figures show what is at stake before anything plays,
+industrial drives and a municipal utility. The key figures show what is at stake before anything runs,
 and every run ends in a report: saved as PDF with the footer on every page, as an HTML file that opens
 offline, and as a JSON file the Prototype Ideator reads. [PLAN.md](PLAN.md) holds the plan;
 [DEMO_SCRIPT.md](DEMO_SCRIPT.md) and [DEMO_SCRIPT.de.md](DEMO_SCRIPT.de.md) show it in five minutes.
@@ -24,7 +24,7 @@ The simulation plays three fictional companies without a key. Their own figures 
 illustrative; what they say about the world, such as a law or a price, is real and shows its source and
 the date it was read ([DATA_SOURCES.md](DATA_SOURCES.md)). The agents' answers were recorded in the
 formats a live run uses and pass the same checks; the engine works out every figure from them as the
-scenario plays, so a choice other than the recorded one still gives figures that agree.
+scenario runs, so a choice other than the recorded one still gives figures that agree.
 
 A live run uses your company and your own Claude API key. The agents answer anew each time; code checks
 every answer before the next step reads it and works out every figure from them. The key and everything
@@ -70,8 +70,7 @@ and opens offline; the JSON file is checked against the shared schema before it 
 ## Running it
 
 It is a static page: serve the folder with any web server, such as `python3 -m http.server`, and open it;
-opened as a file, it says so. Press Play, or use the arrow keys or a clicker; `?scenario=s1&step=4` opens
-a scenario at a step. A live run has no address, so a reload ends it. The tests never call the real API;
+opened as a file, it says so. Nothing moves on by itself; `?scenario=s1&step=4` opens a scenario at a step. A live run has no address, so a reload ends it. The tests never call the real API;
 [TECH_NOTES.md](TECH_NOTES.md) section 7 says how to run them.
 
 ## Part of a set of four

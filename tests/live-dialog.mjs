@@ -58,7 +58,7 @@ check(added("the internal plan; see our internal memo", "the internal plan") ===
   check((await text(p, "#mode-tag")) === "LIVE", "Run it live switches the header's tag to LIVE");
   check((await p.$$eval("#stage input.vc-input, #stage textarea", (els) => els.every((e) => !e.value))), "Start opens as an empty form");
   const note = await text(p, ".public-note");
-  check(note.includes("Public information only: never enter confidential, personal or otherwise protected data.") && /Anthropic's API, under your own key/.test(note), "the form stands under the public-information notice and where a live run sends it");
+  check(note.includes("Public information only: never enter confidential, personal or otherwise protected data.") && /Anthropic's API( \([^)]*\))?, under your own key/.test(note), "the form stands under the public-information notice and where a live run sends it");
   check((await p.$$eval(".live-field--lines-political .vc-help", (els) => els.map((e) => e.textContent).join(" "))).includes("The Scanner fills this; you keep or remove what it adds."), "an empty heading says the Scanner fills it");
   check(/AI system/.test(await text(p, ".turn")), "Start the agents has the AI notice beside it");
   await p.click("#btn-cta");

@@ -10,7 +10,8 @@
 // or "/regex/flags<TAB>what it is"; lines starting with # are comments. Without a list only the
 // generic checks run, and the result says so ("HYGIENE GENERIC OK" instead of "HYGIENE OK").
 // Checks every file git would publish: tracked files and untracked files that are not ignored.
-// Taken from the Timetable Translator's tests/hygiene.mjs; only this header is reworded.
+// Adapted from the Sovereignty Assessment 2.0.0 (35c0dea), which took it from the Timetable Translator;
+// from 2.0.0 it skips vici/, Vici's own release, which tests/vici-files.mjs checks byte for byte.
 // Usage: node tests/hygiene.mjs
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
@@ -37,7 +38,10 @@ const ALLOWED_EMAIL = new Set([]);
 const BINARY = /\.(woff2|png|jpe?g|gif|ico|pdf)$/i;
 
 const files = execFileSync("git", ["ls-files", "--cached", "--others", "--exclude-standard"], { cwd: APP_ROOT, encoding: "utf8" })
-  .split("\n").filter(Boolean).filter((f) => !BINARY.test(f) && fs.existsSync(path.join(APP_ROOT, f)));
+  .split("\n").filter(Boolean).filter((f) => !BINARY.test(f) && fs.existsSync(path.join(APP_ROOT, f)))
+  // vici/ is Vici's own release, copied whole and byte for byte (tests/vici-files.mjs proves it): its
+  // starters carry Victor's public contact address, which is Vici's to publish, not this tool's.
+  .filter((f) => !f.startsWith("vici/"));
 
 const problems = [];
 for (const f of files) {

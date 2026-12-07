@@ -39,7 +39,7 @@ from and what changed. A copied file is byte for byte the source; an adapted fil
 | `tests/lib/fake-claude.mjs` | adapt | Sovereignty Assessment 2.0.0, `35c0dea` | One request per agent with a structured answer, the Scout's search, planted faults and holds, and the checks every request must pass |
 | `js/live_dialog.js` | adapt | Data Quality Agent 2.2.0, `831f050` | Vici's `.vc-live` markup (ViciDesign#36), the three settings, research, the cap, the warning and the estimate |
 | `js/estimate.js` | adapt | Data Quality Agent 2.2.0, `831f050` | One request per step rather than a tool loop, no prompt caching, and a range from the recorded runs |
-| `tests/hygiene.mjs` | copy | Sovereignty Assessment 2.0.0, `35c0dea` | Unchanged; it reads the private list from `HYGIENE_TERMS`, `HYGIENE_TERMS_FILE` or `../.hygiene-terms` |
+| `tests/hygiene.mjs` | adapt | Sovereignty Assessment 2.0.0, `35c0dea` | From 2.0.0 it skips `vici/`, Vici's own release checked byte for byte by `tests/vici-files.mjs`; it reads the private list from `HYGIENE_TERMS`, `HYGIENE_TERMS_FILE` or `../.hygiene-terms` |
 | `tests/lib/harness.mjs` | adapt | Data Quality Agent 2.2.0, `831f050` | This tool's paths and `PESTEL_TEST_OUT`, Chromium without its sandbox when the tests run as root, and the shared `openTool()` and `report()` |
 | `tests/vici.mjs` | adapt | Data Quality Agent 2.2.0, `831f050` | This tool's page, key figures, strings in both languages, data ids and documents; from 0.4.0 Vici's report check on the Summary |
 | `tests/policy.mjs` | adapt | Data Quality Agent 2.2.0, `831f050` | The brief's policy, this tool's storage modules, Vici's new `policyProblems()` and `storageProblems()`, and the addresses a link may open |
@@ -47,10 +47,10 @@ from and what changed. A copied file is byte for byte the source; an adapted fil
 | `tests/i18n.mjs` | adapt | Sovereignty Assessment 2.0.0, `35c0dea` | This tool's strings and guides, and the storage keys left after switching language |
 | `tests/guide-behaviour.mjs` | adapt | Duty Radar 2.1.0, `c93498e` | Runs Vici's guide check on this tool's two guides |
 | `tests/access.mjs` | adapt | Data Quality Agent 2.2.0, `831f050` | From its tests/presenter.mjs: the keyboard pass and the reduced-motion sampler, for this tool's steps, guide and dialogs; the focus comparison by pixels and the checks of names and ids are new |
-| `css/app.css` | adapt | Sovereignty Assessment 2.0.0, `35c0dea` | The header, key figures and the strip under them; the stage and the live screens are new |
+| `css/app.css` | adapt | Sovereignty Assessment 2.0.0, `35c0dea` | Up to 1.0.1 the header, key figures and the strip under them; from 2.0.0 rewritten for Vici 2.0's `vc-screen`, so little of the source remains |
 | `index.html` | adapt | Data Quality Agent 2.2.0, `831f050` | The frame: header, tiles, sentence, byline, guide and, from 0.3.0, the live-run dialog; everything inside is this tool's own |
-| `tests/tokens.mjs` | copy | Sovereignty Assessment 2.0.0, `35c0dea` | Unchanged; this tool's colour pairs are in `tests/lib/prototype.mjs` |
-| `tests/hexagon.mjs` | copy | Sovereignty Assessment 2.0.0, `35c0dea` | Unchanged; the tour of this tool's page is in `tests/lib/prototype.mjs` |
+| `tests/tokens.mjs` | adapt | Sovereignty Assessment 2.0.0, `35c0dea` | From 2.0.0 the shell's pairs name Vici 2.0's tokens (no soft merlot or lilac; the AI in the info tone); this tool's colour pairs are in `tests/lib/prototype.mjs` |
+| `tests/hexagon.mjs` | adapt | Sovereignty Assessment 2.0.0, `35c0dea` | From 2.0.0 Vici 2.0's Square Rule: the switch thumb and the ring's orbit as Vici's exceptions, and part 4 runs Vici's own shape check; the tour of this tool's page is in `tests/lib/prototype.mjs` |
 | `tests/lib/prototype.mjs` | adapt | Sovereignty Assessment 2.0.0, `35c0dea` | This tool's name, colour pairs, tour and page icon |
 | `tests/page-icon.mjs` | adapt | Sovereignty Assessment 2.0.0, `35c0dea` | No loading screen, since the page is drawn before any script runs; the website's card is compared once it exists |
 | `tests/run-all.mjs` | adapt | Sovereignty Assessment 2.0.0, `35c0dea` | This tool's suites; every flag goes to every suite; "ALL SUITES OK" only when all have run |

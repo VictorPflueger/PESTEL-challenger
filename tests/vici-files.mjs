@@ -27,7 +27,9 @@ function files(dir, base = dir) {
 const readme = readFileSync(path.join(VICI, "README.md"), "utf8");
 // The table's first column: `dist/vici.min.css`, `assets/fonts/*.woff2`, …
 const listed = [...readme.matchAll(/^\|\s*`([^`]+)`\s*\|/gm)].map((m) => m[1]);
-const pattern = (glob) => new RegExp(`^${glob.split("*").map((s) => s.replace(/[.+?^${}()|[\]\\]/g, "\\$&")).join("[^/]*")}$`);
+const esc = (s) => s.replace(/[.+?^${}()|[\]\\]/g, "\\$&");
+// `*` stands for one name within a folder, `**` for any path below it.
+const pattern = (glob) => new RegExp(`^${glob.split("**").map((part) => part.split("*").map(esc).join("[^/]*")).join(".+")}$`);
 const present = files(VICI).sort();
 
 check(listed.length > 0, `vici/README.md lists ${listed.length} entries`);
@@ -69,6 +71,12 @@ if (known) {
     const t = theirs(f);
     return !t || !t.equals(readFileSync(path.join(VICI, f)));
   });
+  // Both ways: vici/dist and vici/assets hold every file Vici's dist/ and assets/ hold at that commit, no more.
+  const tree = git(["ls-tree", "-r", "--name-only", commit, "--", "dist", "assets"], "utf8").trim().split("\n").filter(Boolean).sort();
+  const ours = present.filter((f) => /^(dist|assets)\//.test(f)).sort();
+  const lacking = tree.filter((f) => !ours.includes(f));
+  const extra = ours.filter((f) => !tree.includes(f));
+  check(!lacking.length && !extra.length, `vici/dist and vici/assets are Vici's dist/ and assets/ whole (${tree.length} files${lacking.length ? `; missing: ${lacking.join(", ")}` : ""}${extra.length ? `; not in Vici: ${extra.join(", ")}` : ""})`);
   check(!changed.length, `every file is unchanged from ViciDesign ${commit.slice(0, 7)} (${path.relative(APP_ROOT, checkout)})${changed.length ? `; changed or not in Vici: ${changed.join(", ")}` : ` (${present.length - 1} files)`}`);
   // The comparison can fail: the stylesheet with one byte changed is refused, and so is the stylesheet as
   // it stood at its previous change in Vici's history.
@@ -76,8 +84,8 @@ if (known) {
   const altered = Buffer.from(original); altered[altered.length - 2] ^= 1;
   const changes = git(["log", "--format=%H", commit, "--", "dist/vici.min.css"], "utf8").trim().split("\n");
   const previous = changes[1] ? theirs.at(changes[1], "dist/vici.min.css") : null;
-  const ours = readFileSync(path.join(VICI, "dist/vici.min.css"));
-  check(!altered.equals(ours) && previous && !previous.equals(ours), `control: a copy with one byte changed, and the stylesheet of ${changes[1]?.slice(0, 7) || "an earlier commit"}, are refused`);
+  const mine = readFileSync(path.join(VICI, "dist/vici.min.css"));
+  check(!altered.equals(mine) && previous && !previous.equals(mine), `control: a copy with one byte changed, and the stylesheet of ${changes[1]?.slice(0, 7) || "an earlier commit"}, are refused`);
 } else if (REQUIRE_VICI) {
   check(false, checkout ? `the ViciDesign checkout (${checkout}) does not hold commit ${commit}` : "no ViciDesign checkout next to this repository, and --require-vici asks for one");
 } else {

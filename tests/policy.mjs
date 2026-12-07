@@ -22,7 +22,7 @@ import { POLICY, STORAGE } from "../js/config.js";
 // The policy as brief §5.1 states it, character for character; js/config.js must say the same.
 const BRIEF_POLICY = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src https://api.anthropic.com; object-src 'none'; base-uri 'none'; form-action 'none'";
 // The modules allowed to touch local or session storage, and why: the language choice, and Vici's own.
-const STORAGE_MODULES = ["js/lang.js", "js/i18n/index.js", "vici/dist/vici.js", "vici/dist/vici-theme.js"];
+const STORAGE_MODULES = ["js/lang.js", "vici/dist/vici.js", "vici/dist/vici-theme.js"];
 // Hosts the code names: the one it connects to, this site, the Claude Console, which the live dialog links to
 // for a key, and LinkedIn, which the report's byline links to (links the person opens, never a request).
 const HOSTS = ["api.anthropic.com", "victorpflueger.github.io", "platform.claude.com", "www.linkedin.com"];
@@ -107,7 +107,10 @@ check(!writers.length, `no module writes markup, a style or a handler as text, o
 // ---- storage ----------------------------------------------------------------------------------------
 check(STORAGE.prefix === "pestel" && STORAGE.lang === "pestel.lang", `the tool keeps its language under "${STORAGE.lang}"`);
 const langScript = read("js/lang.js");
-const literalKeys = [...stripComments(langScript).matchAll(/(?:local|session)Storage\.(?:get|set|remove)Item\(\s*["']([^"']+)["']/g)].map((m) => m[1]);
+// A key is a string literal or a name bound once in the file to one (var KEY = "pestel.lang").
+const langCode = stripComments(langScript);
+const bound = (name) => (langCode.match(new RegExp(`\\b(?:var|let|const)\\s+${name}\\s*=\\s*["']([^"']+)["']`)) || [])[1] || `${name} (unbound)`;
+const literalKeys = [...langCode.matchAll(/(?:local|session)Storage\.(?:get|set|remove)Item\(\s*(?:["']([^"']+)["']|([A-Za-z_$][\w$]*)\s*\))/g)].map((m) => m[1] ?? bound(m[2]));
 check(literalKeys.length && literalKeys.every((k) => k === STORAGE.lang), `js/lang.js reads the same key as js/config.js (${literalKeys.join(", ")})`);
 check(/"vc-guide:"\s*\+/.test(langScript), "js/lang.js marks the guide as seen under Vici's vc-guide: key only");
 const touching = [...code, "vici/dist/vici.js", "vici/dist/vici-theme.js"].filter((f) => /\b(localStorage|sessionStorage)\b/.test(stripComments(read(f))));

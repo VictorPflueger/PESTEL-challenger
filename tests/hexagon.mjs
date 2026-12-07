@@ -1,6 +1,8 @@
-// The hexagon rule of Vici (its hexagon guideline): nothing in the app is round. What would be a
-// circle is a flat-top hexagon, what would be a pill a hex capsule with pointed ends. Modelled on
-// Vici's scripts/check-hex.mjs, in three parts:
+// Adapted from the Sovereignty Assessment 2.0.0 (35c0dea): from 2.0.0 the Square Rule and Vici's shape check.
+// Nothing in the app is round. Up to 1.x this was Vici's hexagon rule (what would be a circle was a
+// flat-top hexagon); from 2.0.0 it is Vici 2.0's Square Rule: boxes are square, only the parts Vici
+// allows are round, and part 4 runs Vici's own shape check, which also refuses polygon and hexagon
+// geometry. Parts 1 to 3 are modelled on Vici 1.x's scripts/check-hex.mjs:
 //   1. round CSS in the app's own files: a border-radius of 25 % or more, 40 px or more or 2.5 rem or
 //      more, viewport units in a radius, circle() or ellipse() in a clip path, a radial gradient in a
 //      background or a mask;
@@ -19,14 +21,20 @@
 //        node tests/hexagon.mjs files       (parts 1 and 2 only, no browser)
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
-import { APP_ROOT, ONLY, launchBrowser, serveStatic, NETWORK_NOISE } from "./lib/harness.mjs";
+import { pathToFileURL } from "node:url";
+import { APP_ROOT, ONLY, REQUIRE_VICI, viciDir, launchBrowser, serveStatic, NETWORK_NOISE } from "./lib/harness.mjs";
 import { NAME, hexagonTour } from "./lib/prototype.mjs";
 
 /**
  * Allowed round things, each with its reason: { file or state, match (a substring of the finding),
  * reason }. Empty: nothing in the app is round.
  */
-const EXCEPTIONS = [];
+const EXCEPTIONS = [
+  // Vici 2.0 replaced the hexagon rule with the Square Rule (its DESIGN.md, Shapes; scripts/lib/shape.mjs,
+  // ROUND_ALLOWED): boxes are square, and only four parts of Vici's own may be round. Two of them show here.
+  { match: "label.vc-switch::after", reason: "Vici 2.0's switch thumb, one of the four round parts its Square Rule allows (decision D4)" },
+  { match: "ol.vc-ring__cells::before", reason: "Vici 2.0's ring orbit, the one drawn circle its Square Rule allows" },
+];
 
 const SKIP_DIRS = new Set(["vici", "vendor", "tests", "tools", "node_modules", ".git", ".github"]);
 const KINDS = { ".css": "css", ".html": "html", ".svg": "svg", ".js": "js", ".mjs": "js" };
@@ -169,6 +177,27 @@ const report = [];
   report.push(`${missed.length ? "FAIL" : "PASS"}  files: the scan caught ${FIXTURES.length - missed.length}/${FIXTURES.length} planted examples and scanned ${files.length} of ${NAME}'s files: ${found ? `${found} round thing(s)` : "nothing round"}`);
 }
 
+// Part 4: Vici 2.0's Square Rule, with Vici's own functions -------------------------------------------
+// From 2.0.0 the shape rule is Vici's Square Rule: no rounded box, no round clip, and no polygon or hexagon
+// geometry either, outside the parts Vici allows. Vici's shapeProblems reads the app's own stylesheets and
+// htmlShapeProblems its page; each first proves itself on a planted hexagon and a planted rounded box.
+{
+  const dir = viciDir();
+  if (!dir) {
+    if (REQUIRE_VICI) failures.push("square rule: no ViciDesign checkout beside the repository, so Vici's shape check did not run");
+    report.push(`${REQUIRE_VICI ? "FAIL" : "SKIP"}  square rule: no ViciDesign checkout beside the repository`);
+  } else {
+    const { shapeProblems, htmlShapeProblems } = await import(pathToFileURL(path.join(dir, "scripts", "lib", "shape.mjs")).href);
+    const planted = shapeProblems(".a { clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); } .b { border-radius: 8px; }", { file: "planted.css" });
+    const caught = planted.some((p) => /polygon/.test(p)) && planted.some((p) => /rounded/.test(p));
+    if (!caught) failures.push(`self-test: Vici's shapeProblems missed a planted hexagon or rounded box (${planted.length} found)`);
+    const own = appFiles().map((f) => path.relative(APP_ROOT, f).split(path.sep).join("/")).filter((f) => f.endsWith(".css") || f.endsWith(".html"));
+    const problems = own.flatMap((f) => (f.endsWith(".css") ? shapeProblems : htmlShapeProblems)(readFileSync(path.join(APP_ROOT, f), "utf8"), { file: f }));
+    for (const p of problems) failures.push(`square rule: ${p}`);
+    report.push(`${caught && !problems.length ? "PASS" : "FAIL"}  square rule: Vici's shape check caught the planted hexagon and rounded box and finds ${problems.length ? `${problems.length} problem(s)` : "nothing"} in ${own.join(", ")}`);
+  }
+}
+
 // Part 3: the rendered app -------------------------------------------------------------------------
 /** Runs in the page: everything round that is drawn. Returns findings as strings. */
 function roundInPage() {
@@ -298,7 +327,7 @@ if (!filesOnly) {
 
 console.log(report.join("\n"));
 if (failures.length) {
-  console.error(`\n${failures.map((f) => `✗ ${f}`).join("\n")}\n\n${failures.length} round thing(s) or failed self-test(s). Make them hexagons (Vici's --vc-hex, vc-hex, vc-capsule, vc-cell), or add an exception with its reason.`);
+  console.error(`\n${failures.map((f) => `✗ ${f}`).join("\n")}\n\n${failures.length} round thing(s) or failed self-test(s). Make them square, as Vici 2.0's Square Rule asks, or add an exception with its reason.`);
   process.exit(1);
 }
 console.log(`\nNothing round in ${NAME}.`);
