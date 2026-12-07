@@ -164,7 +164,7 @@ export function initPresenter() {
       const current = n === state.step;
       li.classList.toggle("vc-step--current", current);
       li.classList.toggle("vc-step--done", n < state.step);
-      if (current) { b.setAttribute("aria-current", "step"); li.setAttribute("aria-current", "step"); } else { b.removeAttribute("aria-current"); li.removeAttribute("aria-current"); }
+      if (current) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current");
       b.disabled = n > state.reached;
       name.textContent = t(`step.${R.STEPS[n]}`);
       const working = isLive() && session().run?.working;
@@ -319,7 +319,14 @@ export function initPresenter() {
       stage.querySelector(".dim-panel")?.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
       document.querySelector(`.vc-ring__cell[data-dim="${d}"]`)?.focus({ preventScroll: true });
     },
-    setFactor: (i) => { state.ui.factor = i; render(); document.getElementById("decide-title")?.scrollIntoView?.({ block: "nearest" }); },
+    // A factor shows its options: the body scrolls so its title and every option stand above the bar, the way
+    // the room needs to see them to choose; on a screen too short for all of them the title comes first.
+    setFactor: (i) => {
+      state.ui.factor = i;
+      render();
+      stage.querySelector(".decide-detail .options")?.scrollIntoView({ block: "nearest" });
+      document.getElementById("decide-title")?.scrollIntoView({ block: "nearest" });
+    },
     chooseScenario: (id) => chooseScenario(id),
   };
 

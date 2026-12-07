@@ -308,7 +308,7 @@ export default {
   "method.kpis": "Die KPIs der Branche {sector}",
   "method.kpis.text": "Der Analyst beziffert jedes Risiko in den Kennzahlen der Branche und in Euro pro Jahr. Die Bibliothek definiert jede Kennzahl und enthält keine Vergleichswerte; zehn allgemeine Kennzahlen gelten für jede Branche.",
   "method.money": "Geld",
-  "method.money.text": "Euro-Spannen, KPI-Änderungen und Chancen sind KI-Schätzungen und erscheinen in Flieder mit ihrer Grundlage. Die Rechenlogik berechnet die Erwartungswerte und Summen. Kosten werden zum festen Kurs von {rate} Euro je Dollar umgerechnet.",
+  "method.money.text": "Euro-Spannen, KPI-Änderungen und Chancen sind KI-Schätzungen und erscheinen blau mit dem Funkeln und ihrer Grundlage. Die Rechenlogik berechnet die Erwartungswerte und Summen. Kosten werden zum festen Kurs von {rate} Euro je Dollar umgerechnet.",
   "method.not": "Was die Kennzahlen nicht sind",
   "method.not.text": "Der Vorbereitungsgrad ist ein eigenes Maß dieses Werkzeugs, nicht Teil von PESTEL. Die Kennzahlen ordnen und vergleichen äußere Kräfte für ein Gespräch; sie sind keine Prognosen, Bewertungen oder Ratschläge. Prüfen Sie sie, bevor Sie sich darauf verlassen.",
 

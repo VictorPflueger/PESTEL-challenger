@@ -1,5 +1,5 @@
 // The views in Chromium (AC-17), on every screen of the three scenarios in both languages:
-//   ring      the six dimensions sit around the company as Vici's ring of hexagon cells, the centre first,
+//   ring      the six dimensions sit around the company as Vici's ring of cells, the centre first,
 //             and every state a cell has shows a mark and a word (Vici's ringProblems);
 //   items     every factor list keeps Vici's framework rules: each item's source and state with a mark and
 //             a word, each area its title and state (frameworkProblems);
@@ -98,7 +98,7 @@ for (const [sc, lang, step] of [["s3", "en", 1], ["s3", "de", 2], ["s1", "en", 2
   const wrong = [];
   for (const dim of ["political", "economic", "social", "technological", "environmental", "legal"]) {
     // Open the signals first at Scan, so the list starts out of view.
-    if (step === 1 && dim === "political") await page.evaluate(() => { const s = document.querySelector("#stage .signals"); if (s) s.open = true; document.querySelector("#stage .panel").scrollTop = 0; });
+    if (step === 1 && dim === "political") await page.evaluate(() => { const s = document.querySelector("#stage .signals"); if (s) s.open = true; document.getElementById("stage").scrollTop = 0; });
     await page.click(`.vc-ring__cell[data-dim="${dim}"]`);
     await page.waitForTimeout(80);
     const m = await page.evaluate(async ({ sc, lang, step, dim }) => {
@@ -116,7 +116,7 @@ for (const [sc, lang, step] of [["s3", "en", 1], ["s3", "de", 2], ["s1", "en", 2
       want.splice(0, want.length, ...want.map(plain));
       const pressed = [...document.querySelectorAll(".vc-ring__cell[aria-pressed='true']")].map((c) => c.dataset.dim);
       const states = items.every((i) => i.querySelector(".vc-item__mark") && i.querySelector(".vc-item__state")?.textContent.trim());
-      const panel = document.querySelector("#stage .panel").getBoundingClientRect();
+      const panel = document.getElementById("stage").getBoundingClientRect(); // Vici 2.0: the body scrolls
       const list = document.querySelector("#stage .dim-panel");
       const r = list.getBoundingClientRect();
       const inView = (!list.closest("details") || list.closest("details").open) && r.top < panel.bottom - 40 && r.bottom > panel.top;

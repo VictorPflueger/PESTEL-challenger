@@ -309,7 +309,7 @@ export default {
   "method.kpis": "The KPIs of {sector}",
   "method.kpis.text": "The Analyst prices each threat in the measures of the company's sector and in euros a year. The library defines each measure and holds no benchmark; ten general measures apply to every sector.",
   "method.money": "Money",
-  "method.money.text": "Euro ranges, KPI changes and upsides are AI estimates and show in lilac with their basis. The engine computes the expected values and totals. Costs convert dollars at a fixed {rate} euros to the dollar.",
+  "method.money.text": "Euro ranges, KPI changes and upsides are AI estimates and show in blue with the sparkle and their basis. The engine computes the expected values and totals. Costs convert dollars at a fixed {rate} euros to the dollar.",
   "method.not": "What the figures are not",
   "method.not.text": "Readiness is this tool's own measure, not part of PESTEL. The figures rank and compare outside forces for one discussion; they are not forecasts, valuations or advice. Check them before you rely on them.",
 

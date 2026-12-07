@@ -145,8 +145,8 @@ const pressed = (page) => page.evaluate(() => [...document.querySelectorAll(".la
     0: async () => {},
     1: async () => page.click("#btn-cta"),
     2: async () => { await page.click("#btn-cta"); await page.click(".issue-undo >> nth=0"); },
-    3: async () => page.click("#btn-next"),
-    4: async () => { await page.click("#btn-next"); await page.evaluate(() => { const r = [...document.querySelectorAll(".options input[type=radio]")].find((x) => !x.checked && x.value !== "accept"); r.closest("label").click(); }); },
+    3: async () => page.click("#btn-cta"),
+    4: async () => { await page.click("#btn-cta"); await page.evaluate(() => { const r = [...document.querySelectorAll(".options input[type=radio]")].find((x) => !x.checked && x.value !== "accept"); r.closest("label").click(); }); },
     5: async () => page.click("#btn-cta"),
   };
   for (let step = 0; step <= 5; step += 1) {

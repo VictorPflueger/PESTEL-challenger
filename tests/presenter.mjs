@@ -8,9 +8,8 @@
 //   choice    another choice than the recommended one gives tiles and a "Your turn" sentence that agree
 //             with the engine for those choices;
 //   respond   at Respond every option of every factor shows in full above the "Your turn" bar;
-//   play      Play stops where the person acts (Start, Scan, Respond), and holds each other step as long as
-//             its words take to read, 7 to 14 seconds;
-//   keys      the arrow keys and a clicker's PageDown and PageUp move between steps, Space plays and pauses,
+//   still     nothing moves on by itself (Vici 2.0): no Play, and every step stays while nobody acts;
+//   keys      the arrow keys and a clicker's PageDown and PageUp move between steps, Space does nothing,
 //             and the address follows the step;
 //   links     ?scenario=&step= opens a scenario at a step, with the recommended responses adopted at Summary;
 //   update    on day 91 after a scenario's facts were read, Start shows "Check for updates"; on day 90 not.
@@ -64,10 +63,10 @@ const engine = (page, { sc, lang, choices = {} }) => page.evaluate(async ({ sc, 
   return { before: pick(r.before), after: pick(r.after) };
 }, { sc, lang, choices });
 
-/** Both labels a step must show: SIMULATION in the header, the fictional company on the stage. */
+/** Both labels a step must show: SIMULATION in the band, the fictional company under the claim or on the stage. */
 const labels = (page) => page.evaluate(() => {
   const shown = (el) => !!el && el.getClientRects().length > 0 && getComputedStyle(el).visibility !== "hidden";
-  return { sim: shown(document.getElementById("mode-tag")), fictional: shown(document.querySelector("#stage .fictional")) };
+  return { sim: shown(document.getElementById("mode-tag")), fictional: shown(document.querySelector("#claim-sub .fictional, #stage .fictional")) };
 });
 
 /** At Respond: every option of every factor, in turn, sits above the "Your turn" bar and is not cut. */
@@ -78,9 +77,12 @@ async function optionsAbove(page) {
     await page.click(`.decide-item >> nth=${i}`);
     await page.waitForTimeout(60);
     const m = await page.evaluate(() => {
-      const bar = document.querySelector(".turn-bar").getBoundingClientRect();
+      // Vici 2.0's body scrolls under the head and above the bar: an option shows in full when it lies inside
+      // the body's visible part, the decision list's box and above the bar.
+      const bar = document.getElementById("turn").getBoundingClientRect();
       const box = document.querySelector(".decide").getBoundingClientRect();
-      return [...document.querySelectorAll(".option")].map((o) => { const r = o.getBoundingClientRect(); return { text: o.querySelector(".option-kind").textContent, ok: r.bottom <= Math.min(bar.top, box.bottom) + 0.5 && r.top >= box.top - 0.5 && o.scrollHeight <= o.clientHeight + 1 }; });
+      const body = document.getElementById("stage").getBoundingClientRect();
+      return [...document.querySelectorAll(".option")].map((o) => { const r = o.getBoundingClientRect(); return { text: o.querySelector(".option-kind").textContent, ok: r.bottom <= Math.min(bar.top, box.bottom, body.bottom) + 0.5 && r.top >= Math.max(box.top, body.top) - 0.5 && o.scrollHeight <= o.clientHeight + 1 }; });
     });
     for (const o of m) if (!o.ok) bad.push(`factor ${i + 1}: ${o.text}`);
   }
@@ -104,12 +106,12 @@ for (const sc of SCENARIOS) {
       await visit();
       await page.click("#btn-cta"); await waitStep(page, "scan"); await visit();
       await page.click("#btn-cta"); await waitStep(page, "challenge"); await visit();
-      await page.click("#btn-next"); await waitStep(page, "assess"); await visit();
-      await page.click("#btn-next"); await waitStep(page, "respond"); await visit();
+      await page.click("#btn-cta"); await waitStep(page, "assess"); await visit();
+      await page.click("#btn-cta"); await waitStep(page, "respond"); await visit();
       const above = await optionsAbove(page);
       check(!above.bad.length, `respond (${where}): every option of all ${above.n} factors shows in full above the "Your turn" bar${above.bad.length ? `; not: ${above.bad.slice(0, 4).join(", ")}` : ""}`);
       await page.click("#btn-cta"); await waitStep(page, "summary"); await visit();
-      check(seen.join(",") === STEPS.join(","), `offline (${where}): plays from Start to Summary by "Your turn" and Next: ${seen.join(" → ")}`);
+      check(seen.join(",") === STEPS.join(","), `offline (${where}): plays from Start to Summary by the decision bar's button: ${seen.join(" → ")}`);
       check(!honest.length, `honest (${where}): SIMULATION and the fictional-company label on every step${honest.length ? `; missing at ${honest.join(", ")}` : ""}`);
       const t1 = await tiles(page);
       const ok = t1.stake.value === want.after.stake && t1.stake.was === want.before.stake
@@ -143,7 +145,7 @@ for (const [sc, lang] of [["s3", "en"], ["s1", "de"]]) {
       if (choice) picked[choice.factor] = choice.value;
     }
     const want = await engine(page, { sc, lang, choices: picked });
-    const sentence = await page.$eval(".turn-bar .vc-callout__body", (b) => b.textContent);
+    const sentence = await page.$eval("#turn-ask", (b) => b.textContent);
     check(sentence.includes(want.after.stake) && sentence.includes(want.after.readiness), `choice (${sc} ${lang}): with ${JSON.stringify(picked)} the "Your turn" sentence shows the engine's ${want.after.stake} and readiness ${want.after.readiness}: "${sentence.replace(/\s+/g, " ").trim().slice(0, 120)}"`);
     await page.click("#btn-cta");
     await waitStep(page, "summary");
@@ -157,37 +159,27 @@ for (const [sc, lang] of [["s3", "en"], ["s1", "de"]]) {
   await context.close();
 }
 
-// ---- play and keys -------------------------------------------------------------------------------------------
+// ---- no auto-advance, and keys ---------------------------------------------------------------------------------
+// Vici 2.0: nothing moves on by itself. There is no Play, no countdown and no timer that turns a step; a step
+// changes only when the person presses the bar's button, a step in the band, an arrow key or a clicker key.
+// (tests/idle.mjs waits the full 30 seconds on every step; this walk waits a few on each.)
 {
   const { context, page, errors } = await open("?guide=0&scenario=s3&lang=en");
-  const fillOf = () => page.$eval("#btn-cta", (b) => b.style.getPropertyValue("--fill") || "0");
-  const expectedMs = () => page.evaluate(() => {
-    const title = document.getElementById("step-title")?.textContent || "";
-    const lead = [...document.querySelectorAll("#stage [data-read]")].map((e) => e.textContent).join(" ");
-    const words = `${title} ${lead}`.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
-    return Math.min(14000, Math.max(7000, 3000 + 230 * words));
-  });
   try {
-    await page.click("#btn-play");
-    await waitStep(page, "scan");
-    await page.waitForTimeout(2500);
-    check((await stepOf(page)) === "scan" && Number(await fillOf()) === 0, "play: started at Start, Play runs the agents and stops at Scan, where the person challenges the analysis");
-    await page.click("#btn-cta");
-    await waitStep(page, "challenge");
-    for (const [from, to] of [["challenge", "assess"], ["assess", "respond"]]) {
-      const want = await expectedMs();
-      const started = Date.now();
-      await waitStep(page, to, 16000);
-      const took = Date.now() - started;
-      check(took >= 6800 && took <= 14500 && Math.abs(took - want) <= 900, `play: holds ${from} ${(took / 1000).toFixed(1)} s (its words take ${(want / 1000).toFixed(1)} s; 7 to 14 s), then moves to ${to}`);
+    check(!(await page.$("#btn-play")) && !(await page.$("[data-play], .play-fill")), "no auto-advance: the page has no Play button and nothing that plays");
+    const held = [];
+    for (const [i, name] of STEPS.entries()) {
+      if (i > 0) { await page.click("#btn-cta"); await waitStep(page, name); }
+      await page.waitForTimeout(2500);
+      const s = await stepOf(page);
+      if (s !== name) held.push(`${name} moved to ${s}`);
     }
-    await page.waitForTimeout(2500);
-    check((await stepOf(page)) === "respond" && Number(await fillOf()) === 0 && (await page.$eval("#btn-play", (b) => b.dataset.state)) === "pause",
-      "play: stops at Respond, where the person adopts the responses, and waits there");
+    check(!held.length, `no auto-advance: each of the six steps stays where it is while nobody acts${held.length ? `; ${held.join(", ")}` : ""}`);
     await page.keyboard.press("Space");
-    check((await page.$eval("#btn-play", (b) => b.dataset.state)) === "play", "keys: Space pauses Play");
+    await page.waitForTimeout(400);
+    check((await stepOf(page)) === "summary", "keys: Space plays nothing; the step stays");
     const moves = [];
-    for (const [key, to] of [["ArrowLeft", "assess"], ["PageUp", "challenge"], ["ArrowRight", "assess"], ["PageDown", "respond"], ["ArrowRight", "respond"]]) {
+    for (const [key, to] of [["ArrowLeft", "respond"], ["PageUp", "assess"], ["ArrowRight", "respond"], ["PageDown", "summary"], ["ArrowRight", "summary"]]) {
       await page.keyboard.press(key);
       await page.waitForTimeout(120);
       const s = await stepOf(page);
@@ -195,14 +187,12 @@ for (const [sc, lang] of [["s3", "en"], ["s1", "de"]]) {
     }
     check(moves.every((m) => !m.includes("expected")), `keys: the arrow keys and the clicker keys move between the steps reached: ${moves.join(", ")}`);
     await page.keyboard.press("ArrowLeft");
+    await page.keyboard.press("ArrowLeft");
     await page.waitForTimeout(120);
     check(/[?&]scenario=s3(&|$)/.test(page.url()) && /[?&]step=3(&|$)/.test(page.url()), `keys: the address follows the step: ${page.url().replace(server.base, "/")}`);
-    await page.keyboard.press("Space");
-    check((await page.$eval("#btn-play", (b) => b.dataset.state)) === "pause", "keys: Space plays again");
-    await page.keyboard.press("Space");
-    check(!errors.length, `play: no page error${errors.length ? `: ${errors[0]}` : ""}`);
+    check(!errors.length, `keys: no page error${errors.length ? `: ${errors[0]}` : ""}`);
   } catch (e) {
-    check(false, `play: stopped: ${String(e.message).split("\n")[0]}`);
+    check(false, `no auto-advance: stopped: ${String(e.message).split("\n")[0]}`);
   }
   await context.close();
 }
@@ -213,7 +203,7 @@ for (const [sc, step] of [["s1", 4], ["s2", 5], ["s3", 2], ["s2", 3]]) {
   try {
     await waitStep(page, STEPS[step]);
     const current = await page.$eval('#steps [aria-current="step"]', (b) => Number(b.dataset.step));
-    const company = await page.$eval(".story-company", (e) => e.textContent);
+    const company = await page.$eval(".claim-company", (e) => e.textContent.replace(/\.\s*$/, ""));
     const want = await engine(page, { sc, lang: "en" });
     const t = await tiles(page);
     const decided = t.stake.was !== null;
