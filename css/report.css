@@ -20,14 +20,14 @@
 .report ul, .report ol { padding-left: 1.3em; }
 .report li + li { margin-top: 4px; }
 .report a { color: var(--vc-accent-text); }
-.report .ring { --vc-ring-cell: 7.5rem; margin: 8px auto 16px; }
+.report .ring { --vc-ring-size: 13rem; margin: 8px auto 16px; }
 .report .vc-table { width: 100%; }
 .report .vc-table caption { text-align: left; color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); padding-bottom: 4px; }
 .report .item-label { color: var(--vc-text-muted); font-weight: var(--vc-weight-semibold); }
 
 /* The cover */
 .report-tags { display: flex; flex-wrap: wrap; gap: 6px 8px; margin-top: var(--vc-space-4) !important; }
-.report-stopped { display: flex; gap: 8px; align-items: flex-start; padding: 10px 12px; border: 1px solid var(--vc-coral-300); background: var(--vc-coral-50); color: var(--vc-coral-800); font-weight: var(--vc-weight-semibold); }
+.report-stopped { display: flex; gap: 8px; align-items: flex-start; padding: 10px 12px; border: 1px solid var(--vc-red-300); background: var(--vc-red-50); color: var(--vc-red-800); font-weight: var(--vc-weight-semibold); }
 .report-public { color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); }
 
 /* The pages */
@@ -107,7 +107,7 @@
   .report tr { break-inside: avoid; }
   .report-risk figure { break-inside: auto; }
   .report-risk :is(.vc-risk__plot, .vc-horizon__lanes) { break-inside: avoid; }
-  .report .ring { --vc-ring-cell: 7rem; }
+  .report .ring { --vc-ring-size: 12rem; }
   .report-factor-facts, .report-factor-sources, .report-factor-basis, .report-factor-kpis, .report-note, .report-sources { font-size: 8.5pt; }
   .report a { color: inherit; text-decoration: underline; text-decoration-thickness: 0.5pt; }
 }

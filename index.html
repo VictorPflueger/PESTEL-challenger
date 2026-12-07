@@ -12,7 +12,7 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="color-scheme" content="light dark">
   <meta name="description" content="AI agents complete a PESTEL analysis, challenge it, put a figure on each outside force and propose what to do or watch. Fictional companies in the simulation; your company and your Claude key in a live run.">
-  <title>PESTEL Challenger: outside forces, put to the test</title>
+  <title>PESTEL (political, economic, social, technological, environmental and legal) Challenger</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="vici/dist/vici.min.css">
   <link rel="stylesheet" href="css/app.css">
@@ -21,104 +21,92 @@
   <script src="vici/dist/vici.js" defer></script>
   <script type="module" src="js/main.js"></script>
 </head>
-<body class="app-shell">
-  <a class="vc-skip-link" href="#stage" data-i18n="p.skip">Skip to the step on screen</a>
+<body class="vc-screen app">
+  <a class="vc-skip-link" href="#main" data-i18n="p.skip">Skip to the step on screen</a>
 
-  <header class="app-header">
-    <div class="brand">
-      <span class="vc-cell vc-cell--lilac" aria-hidden="true"><span class="vc-icon vc-icon--radar"></span></span>
-      <span class="brand-name">PESTEL Challenger</span>
-    </div>
-    <div class="header-actions">
+  <!-- The band: the name with the card's icon, SIMULATION or LIVE, the run's six steps (js/presenter.js fills
+       them; a step is a button once the run has reached it), Method, How it works, the theme and the language. -->
+  <header class="vc-header app-band">
+    <div class="vc-header__inner">
+      <span class="vc-header__brand"><span class="vc-icon vc-icon--radar" aria-hidden="true"></span>PESTEL Challenger</span>
       <span class="vc-tooltip-anchor">
         <span class="vc-tag vc-tag--lg mode-tag" id="mode-tag" data-mode="simulation" tabindex="0" aria-describedby="tip-mode"><span data-i18n="p.mode.sim">SIMULATION</span></span>
         <span class="vc-tooltip vc-tooltip--bottom" role="tooltip" id="tip-mode" data-i18n="p.mode.tip">Simulation: recorded runs of the agents, played without a key through the real checks and engine. Run it live on your own company from the Start step.</span>
       </span>
-      <button type="button" class="vc-button vc-button--secondary method-open" data-vc-open="method"><span class="vc-icon vc-icon--book" aria-hidden="true"></span><span data-i18n="p.method">Method</span></button>
-      <button type="button" class="vc-button vc-button--secondary guide-open" data-vc-guide-open="guide-en" lang="en"><span class="vc-icon vc-icon--info" aria-hidden="true"></span>How it works</button>
-      <button type="button" class="vc-button vc-button--secondary guide-open" data-vc-guide-open="guide-de" lang="de" hidden><span class="vc-icon vc-icon--info" aria-hidden="true"></span>So funktioniert's</button>
-      <span class="vc-tooltip-anchor">
-        <button type="button" class="vc-icon-button" data-vc-theme-toggle aria-labelledby="tip-theme"><span class="vc-icon vc-icon--moon vc-when-light" aria-hidden="true"></span><span class="vc-icon vc-icon--sun vc-when-dark" aria-hidden="true"></span></button>
-        <span class="vc-tooltip vc-tooltip--bottom" role="tooltip" id="tip-theme" data-i18n="p.theme">Dark or light theme</span>
-      </span>
-      <div class="vc-button-group lang-switch" role="group" aria-label="Language" data-i18n-attr="aria-label:p.lang">
-        <button type="button" class="vc-button vc-button--secondary lang-option" data-lang="en" lang="en" title="English" aria-pressed="true">EN</button>
-        <button type="button" class="vc-button vc-button--secondary lang-option" data-lang="de" lang="de" title="Deutsch" aria-pressed="false">DE</button>
+      <ol class="vc-stepper steps" id="steps" aria-label="Steps of the run" data-i18n-attr="aria-label:p.steps"></ol>
+      <div class="vc-header__actions">
+        <button type="button" class="vc-button vc-button--secondary vc-button--sm method-open" data-vc-open="method"><span class="vc-icon vc-icon--book" aria-hidden="true"></span><span data-i18n="p.method">Method</span></button>
+        <button type="button" class="vc-button vc-button--secondary vc-button--sm guide-open" data-vc-guide-open="guide-en" lang="en"><span class="vc-icon vc-icon--info" aria-hidden="true"></span>How it works</button>
+        <button type="button" class="vc-button vc-button--secondary vc-button--sm guide-open" data-vc-guide-open="guide-de" lang="de" hidden><span class="vc-icon vc-icon--info" aria-hidden="true"></span>So funktioniert's</button>
+        <span class="vc-tooltip-anchor">
+          <button type="button" class="vc-icon-button" data-vc-theme-toggle aria-labelledby="tip-theme"><span class="vc-icon vc-icon--moon vc-when-light" aria-hidden="true"></span><span class="vc-icon vc-icon--sun vc-when-dark" aria-hidden="true"></span></button>
+          <span class="vc-tooltip vc-tooltip--bottom" role="tooltip" id="tip-theme" data-i18n="p.theme">Dark or light theme</span>
+        </span>
+        <div class="vc-button-group lang-switch" role="group" aria-label="Language" data-i18n-attr="aria-label:p.lang">
+          <button type="button" class="vc-button vc-button--secondary vc-button--sm lang-option" data-lang="en" lang="en" aria-pressed="true">English</button>
+          <button type="button" class="vc-button vc-button--secondary vc-button--sm lang-option" data-lang="de" lang="de" aria-pressed="false">Deutsch</button>
+        </div>
       </div>
     </div>
-
-    <!-- The four key figures. data-vc-kpi names each in English, data-vc-kpi-de in German; each guide
-         explains them in a row of its How it works chapter. They answer first: js/kpis.js fills them
-         with the scenario's figures as the page starts, before anything plays. -->
-    <section class="kpis" aria-label="Key figures" data-i18n-attr="aria-label:p.kpis">
-      <article class="vc-stat kpi" id="kpi-stake" data-vc-kpi="At stake a year" data-vc-kpi-de="Auf dem Spiel pro Jahr" data-state="waiting">
-        <p class="vc-stat__label" data-i18n="kpi.atStake">At stake a year</p>
-        <p class="vc-stat__value"><s class="vc-stat__was kpi-was" hidden></s><span class="kpi-value" data-i18n="kpi.wait">…</span></p>
-        <p class="vc-stat__note kpi-note" data-i18n="kpi.note.start">worked out as the page starts</p>
-      </article>
-      <article class="vc-stat kpi" id="kpi-pressure" data-vc-kpi="Dimensions under pressure" data-vc-kpi-de="Dimensionen unter Druck" data-state="waiting">
-        <p class="vc-stat__label" data-i18n="kpi.pressure">Dimensions under pressure</p>
-        <p class="vc-stat__value"><s class="vc-stat__was kpi-was" hidden></s><span class="kpi-value" data-i18n="kpi.wait">…</span></p>
-        <p class="vc-stat__note kpi-note" data-i18n="kpi.note.start">worked out as the page starts</p>
-      </article>
-      <article class="vc-stat kpi" id="kpi-readiness" data-vc-kpi="Readiness" data-vc-kpi-de="Vorbereitungsgrad" data-state="waiting">
-        <p class="vc-stat__label" data-i18n="kpi.readiness">Readiness</p>
-        <p class="vc-stat__value"><s class="vc-stat__was kpi-was" hidden></s><span class="kpi-value" data-i18n="kpi.wait">…</span></p>
-        <p class="vc-stat__note kpi-note" data-i18n="kpi.note.start">worked out as the page starts</p>
-      </article>
-      <article class="vc-stat kpi" id="kpi-cost" data-vc-kpi="Session cost" data-vc-kpi-de="Sitzungskosten" data-state="waiting">
-        <p class="vc-stat__label" data-i18n="kpi.cost">Session cost</p>
-        <p class="vc-stat__value"><s class="vc-stat__was kpi-was" hidden></s><span class="kpi-value" data-i18n="kpi.wait">…</span></p>
-        <p class="vc-stat__note kpi-note" data-i18n="kpi.note.start">worked out as the page starts</p>
-      </article>
-    </section>
   </header>
 
-  <div class="intro">
-    <p class="intro-text" data-i18n="intro.sentence">AI agents complete a PESTEL analysis, challenge it, put a figure on each outside force and propose what to do or watch. The simulation uses fictional companies; a live run uses your company and your Claude key.</p>
-    <p class="vc-byline">
-      <span class="vc-byline__label" data-i18n="byline.label">Built by</span>
-      <a class="vc-byline__person" href="https://www.linkedin.com/in/victorpflueger" rel="author noopener" target="_blank">
-        <span class="vc-avatar vc-avatar--xs"><img src="vici/assets/brand/portrait-96.jpg" alt="" width="96" height="96"></span>
-        <span class="vc-byline__name">Victor Pflüger</span>
-        <img class="vc-platform-mark" src="vici/assets/marks/linkedin.png" alt="" width="840" height="779">
-        <span class="vc-visually-hidden" data-i18n="byline.linkedin"> on LinkedIn (opens in a new tab)</span>
-      </a>
-      <span class="vc-tooltip-anchor">
-        <a class="vc-byline__icon" href="https://victorpflueger.github.io/VIP/index.html" rel="author noopener" target="_blank" aria-label="Victor Pflüger's website (opens in a new tab)" data-i18n-attr="aria-label:byline.site"><span class="vc-icon vc-icon--globe-hex" aria-hidden="true"></span></a>
-        <span class="vc-tooltip vc-tooltip--bottom" aria-hidden="true" data-i18n="byline.siteTip">Website</span>
-      </span>
-    </p>
-  </div>
-
-  <!-- The steps of a run, with Play before them. js/presenter.js fills the steps and the stage; Space plays
-       or pauses, the arrow keys and a presenter's clicker move between steps. -->
-  <nav class="stepbar" aria-label="Steps of the run" data-i18n-attr="aria-label:p.steps">
-    <button type="button" class="vc-button vc-button--secondary play" id="btn-play" data-state="play"><span class="vc-icon vc-icon--play" aria-hidden="true"></span><span id="play-text">Play</span></button>
-    <button type="button" class="vc-button vc-button--ghost stepbar-back" id="btn-back"><span class="vc-icon vc-icon--chevron-left" aria-hidden="true"></span><span data-i18n="p.back">Back</span></button>
-    <ol class="vc-stepper steps" id="steps"></ol>
-    <button type="button" class="vc-button vc-button--secondary stepbar-next" id="btn-next"><span data-i18n="p.next">Next</span><span class="vc-icon vc-icon--chevron-right" aria-hidden="true"></span></button>
-  </nav>
-
-  <p class="vc-visually-hidden" id="announce" aria-live="polite"></p>
-
-  <main id="stage" class="stage" tabindex="-1" data-step="start" data-layout="split">
-    <!-- js/main.js draws the steps over this note as the page starts. Opened from a file (file://), where
-         browsers block the page's modules, nothing replaces it, and after two seconds it says what to do,
-         in the page's language. -->
-    <section class="from-file">
-      <div class="from-file-lang" data-lang-only="en" lang="en-GB">
-        <h2 class="from-file-title">Open the page from its web address</h2>
-        <p>This browser won't run the page's program from a file. Open <a href="https://victorpflueger.github.io/PESTEL-challenger/">victorpflueger.github.io/PESTEL-challenger</a>, or serve this folder with <code>python3 -m http.server 8000</code> and open <code>http://localhost:8000</code>.</p>
+  <main class="vc-screen__main" id="main" tabindex="-1">
+    <!-- The claim and the four key figures. js/presenter.js writes each step's claim, its figure under the
+         highlighter, and the sentence under it; js/kpis.js fills the figures with the scenario's analysis as the
+         page starts, before anything runs. data-vc-kpi names each in English, data-vc-kpi-de in German; each
+         guide explains them in a row of its How it works chapter. -->
+    <section class="vc-screen__head" aria-label="This step" data-i18n-attr="aria-label:p.head">
+      <div class="claim" id="claim">
+        <h1 class="vc-claim" id="step-title" tabindex="-1" data-i18n="intro.claim">Which outside forces is a company <mark>not ready for</mark>?</h1>
+        <p class="claim-sub" id="claim-sub" data-i18n="intro.sentence">AI agents complete a PESTEL analysis, challenge it, put a figure on each outside force and propose what to do or watch. The simulation uses fictional companies; a live run uses your company and your Claude key.</p>
       </div>
-      <div class="from-file-lang" data-lang-only="de" lang="de">
-        <h2 class="from-file-title">Öffnen Sie die Seite über ihre Webadresse</h2>
-        <p>Aus einer Datei führt dieser Browser das Programm der Seite nicht aus. Öffnen Sie <a href="https://victorpflueger.github.io/PESTEL-challenger/">victorpflueger.github.io/PESTEL-challenger</a>, oder liefern Sie diesen Ordner mit <code>python3 -m http.server 8000</code> aus und öffnen Sie <code>http://localhost:8000</code>.</p>
+      <div class="vc-figures kpis" role="group" aria-label="Key figures" data-i18n-attr="aria-label:p.kpis">
+        <div class="vc-stat kpi" id="kpi-stake" data-vc-kpi="At stake a year" data-vc-kpi-de="Auf dem Spiel pro Jahr" data-state="waiting">
+          <span class="vc-stat__label" data-i18n="kpi.atStake">At stake a year</span>
+          <span class="vc-stat__value"><s class="vc-stat__was kpi-was" hidden></s><span class="kpi-value" data-i18n="kpi.wait">…</span></span>
+          <span class="vc-stat__note kpi-note" data-i18n="kpi.note.start">worked out as the page starts</span>
+        </div>
+        <div class="vc-stat kpi" id="kpi-pressure" data-vc-kpi="Dimensions under pressure" data-vc-kpi-de="Dimensionen unter Druck" data-state="waiting">
+          <span class="vc-stat__label" data-i18n="kpi.pressure">Dimensions under pressure</span>
+          <span class="vc-stat__value"><s class="vc-stat__was kpi-was" hidden></s><span class="kpi-value" data-i18n="kpi.wait">…</span></span>
+          <span class="vc-stat__note kpi-note" data-i18n="kpi.note.start">worked out as the page starts</span>
+        </div>
+        <div class="vc-stat kpi" id="kpi-readiness" data-vc-kpi="Readiness" data-vc-kpi-de="Vorbereitungsgrad" data-state="waiting">
+          <span class="vc-stat__label" data-i18n="kpi.readiness">Readiness</span>
+          <span class="vc-stat__value"><s class="vc-stat__was kpi-was" hidden></s><span class="kpi-value" data-i18n="kpi.wait">…</span></span>
+          <span class="vc-stat__note kpi-note" data-i18n="kpi.note.start">worked out as the page starts</span>
+        </div>
+        <div class="vc-stat kpi" id="kpi-cost" data-vc-kpi="Session cost" data-vc-kpi-de="Sitzungskosten" data-state="waiting">
+          <span class="vc-stat__label" data-i18n="kpi.cost">Session cost</span>
+          <span class="vc-stat__value"><s class="vc-stat__was kpi-was" hidden></s><span class="kpi-value" data-i18n="kpi.wait">…</span></span>
+          <span class="vc-stat__note kpi-note" data-i18n="kpi.note.start">worked out as the page starts</span>
+        </div>
       </div>
     </section>
-  </main>
 
-  <div id="banners" class="banner-stack" aria-live="polite"></div>
+    <p class="vc-visually-hidden" id="announce" aria-live="polite"></p>
+
+    <!-- The exhibits of the step on screen: js/presenter.js draws them over this note as the page starts.
+         Opened from a file (file://), where browsers block the page's modules, nothing replaces it, and after two
+         seconds it says what to do, in the page's language. -->
+    <div class="vc-screen__body stage" id="stage" role="region" aria-label="Exhibits" data-i18n-attr="aria-label:p.exhibits" data-step="start" data-layout="split">
+      <section class="from-file">
+        <div class="from-file-lang" data-lang-only="en" lang="en-GB">
+          <h2 class="from-file-title">Open the page from its web address</h2>
+          <p>This browser won't run the page's program from a file. Open <a href="https://victorpflueger.github.io/PESTEL-challenger/"><code>victorpflueger.github.io/PESTEL-challenger</code></a>, or serve this folder with <code>python3 -m http.server 8000</code> and open <code>http://localhost:8000</code>.</p>
+        </div>
+        <div class="from-file-lang" data-lang-only="de" lang="de">
+          <h2 class="from-file-title">Öffnen Sie die Seite über ihre Webadresse</h2>
+          <p>Aus einer Datei führt dieser Browser das Programm der Seite nicht aus. Öffnen Sie <a href="https://victorpflueger.github.io/PESTEL-challenger/"><code>victorpflueger.github.io/PESTEL-challenger</code></a>, oder liefern Sie diesen Ordner mit <code>python3 -m http.server 8000</code> aus und öffnen Sie <code>http://localhost:8000</code>.</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- The decision bar: what the person decides or where the story goes next, the one primary action, and Back.
+         js/presenter.js fills it at every step. Nothing presses it but the person. -->
+    <div class="vc-turn turn" id="turn" role="region" aria-label="Your turn" data-i18n-attr="aria-label:turn.title"></div>
+
+    <div id="banners" class="banner-stack" aria-live="polite"></div>
 
   <!-- Method: the six dimensions, the scales, the rules the engine follows and what its figures are not.
        js/method.js writes it in the page's language each time it opens. -->
@@ -143,7 +131,7 @@
       <p class="vc-alert vc-alert--danger live-frame" id="live-frame" role="alert" hidden><span class="vc-icon vc-icon--error" aria-hidden="true"></span><span data-i18n="dlg.frame">This dialog does not work inside another page's frame. Open the tool in its own tab.</span></p>
       <section class="vc-live__part vc-live__key">
         <div class="live-key-head">
-          <label class="vc-label" for="live-key" data-i18n="dlg.key">Your API key</label>
+          <label class="vc-label" for="live-key" data-i18n="dlg.key">Your key to Claude's API (application programming interface)</label>
           <a class="vc-button vc-button--ghost vc-button--sm live-keys-link" href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener"><span class="vc-icon vc-icon--external" aria-hidden="true"></span><span data-i18n="dlg.key.link">Get a key in the Claude Console</span></a>
         </div>
         <div class="vc-live__key-row">
@@ -207,7 +195,7 @@
       <section class="vc-guide__chapter" data-vc-chapter="what" data-vc-nav="What it does">
         <h3>Which outside forces a company isn't ready for</h3>
         <p class="vc-guide__lead">Name a company and list the outside forces you see under six headings. AI agents complete them, challenge the analysis, put a figure on each threat and propose what to do or watch.</p>
-        <p>The six headings are political, economic, social, technological, environmental and legal: PESTEL. Without a key, this version plays three recorded runs on fictional companies. Run it live, and the agents analyse your own company with your own Claude key. Every run ends in a report: saved as PDF, as an HTML file, and as a file for the Prototype Ideator.</p>
+        <p>The six headings are political, economic, social, technological, environmental and legal: PESTEL. Without a key, this version plays three recorded runs on fictional companies. Run it live, and the agents analyse your own company with your own Claude key. Every run ends in a report: saved as PDF (portable document format), as an HTML (web page) file, and as a file for the Prototype Ideator.</p>
       </section>
       <section class="vc-guide__chapter" data-vc-chapter="how" data-vc-nav="How it works">
         <h3>Five agents, and code that does the sums</h3>
@@ -233,7 +221,7 @@
             <tr><th scope="row">Start</th><td>The team's list. Your turn: start the agents.</td></tr>
             <tr><th scope="row">Scan</th><td>The Scanner completes all six dimensions. Your turn: challenge it.</td></tr>
             <tr><th scope="row">Challenge</th><td>The Red team corrects the analysis; you can undo each correction.</td></tr>
-            <tr><th scope="row">Assess</th><td>The Analyst prices each threat in the sector's KPIs and euros a year.</td></tr>
+            <tr><th scope="row">Assess</th><td>The Analyst prices each threat in the sector's key performance indicators (KPIs) and euros a year.</td></tr>
             <tr><th scope="row">Respond</th><td>The Strategist proposes responses. Your turn: adopt them.</td></tr>
             <tr><th scope="row">Summary</th><td>The report, with the watch list; save it as PDF.</td></tr>
           </tbody>
@@ -288,7 +276,7 @@
       <section class="vc-guide__chapter" data-vc-chapter="what" data-vc-nav="Was er tut">
         <h3>Worauf ein Unternehmen nicht vorbereitet ist</h3>
         <p class="vc-guide__lead">Nennen Sie ein Unternehmen und die äußeren Kräfte, die Sie sehen, unter sechs Überschriften. KI‑Agenten vervollständigen sie, hinterfragen die Analyse, beziffern jedes Risiko und schlagen vor, was zu tun oder zu beobachten ist.</p>
-        <p>Die sechs Überschriften sind politisch, ökonomisch, gesellschaftlich, technologisch, ökologisch und rechtlich: PESTEL. Ohne Schlüssel spielt diese Version drei aufgezeichnete Läufe mit fiktiven Unternehmen ab. Mit „Live laufen lassen“ analysieren die Agenten Ihr eigenes Unternehmen mit Ihrem eigenen Claude-Schlüssel. Jeder Lauf endet in einem Bericht: als PDF, als HTML-Datei und als Datei für den Prototype Ideator.</p>
+        <p>Die sechs Überschriften sind politisch, ökonomisch, gesellschaftlich, technologisch, ökologisch und rechtlich: PESTEL. Ohne Schlüssel spielt diese Version drei aufgezeichnete Läufe mit fiktiven Unternehmen ab. Mit „Live laufen lassen“ analysieren die Agenten Ihr eigenes Unternehmen mit Ihrem eigenen Claude‑Schlüssel. Jeder Lauf endet in einem Bericht: als PDF (Portable Document Format), als HTML‑Datei (eine Webseite) und als Datei für den Prototype Ideator.</p>
       </section>
       <section class="vc-guide__chapter" data-vc-chapter="how" data-vc-nav="So funktioniert er">
         <h3>Fünf Agenten und Code, der rechnet</h3>
@@ -297,7 +285,7 @@
           <caption><span data-fig="company">Auental Energie</span>: Kennzahlen vor und nach der aufgezeichneten Entscheidung</caption>
           <thead><tr><th scope="col">Kennzahl</th><th scope="col">Was sie misst</th><th scope="col">Wert</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Auf dem Spiel pro Jahr</th><td>Euro-Spanne jedes bezifferten Risikos in der Mitte, mal Wahrscheinlichkeit, summiert</td><td><span data-fig="stake.before">3,8 Mio. €</span>, dann <span data-fig="stake.after">2,2 Mio. €</span></td></tr>
+            <tr><th scope="row">Auf dem Spiel pro Jahr</th><td>Euro‑Spanne jedes bezifferten Risikos in der Mitte, mal Wahrscheinlichkeit, summiert</td><td><span data-fig="stake.before">3,8 Mio. €</span>, dann <span data-fig="stake.after">2,2 Mio. €</span></td></tr>
             <tr><th scope="row">Dimensionen unter Druck</th><td>Dimensionen mit einem mindestens mittleren Risiko, auf das das Unternehmen nicht vorbereitet ist</td><td><span data-fig="pressure.before">3 von 6</span>, dann <span data-fig="pressure.after">1 von 6</span></td></tr>
             <tr><th scope="row">Vorbereitungsgrad</th><td>0 bis 100: auf wie viel vom Gewicht seiner Risiken das Unternehmen vorbereitet ist</td><td><span data-fig="readiness.before">51</span>, dann <span data-fig="readiness.after">72</span></td></tr>
             <tr><th scope="row">Sitzungskosten</th><td>Was die Agenten kosten: live gemessen gegen Ihre Obergrenze, hier geschätzt</td><td><span data-fig="cost.balanced">≈&nbsp;0,06 €</span> mit Ausgewogen, <span data-fig="cost.thorough">≈&nbsp;0,27 €</span> mit Gründlich</td></tr>
@@ -314,7 +302,7 @@
             <tr><th scope="row">Start</th><td>Die Liste des Teams. Sie sind dran: Agenten starten.</td></tr>
             <tr><th scope="row">Scan</th><td>Der Scanner ergänzt alle sechs Dimensionen. Sie sind dran: prüfen lassen.</td></tr>
             <tr><th scope="row">Prüfung</th><td>Das Red Team korrigiert die Analyse; Sie können jede Korrektur zurücknehmen.</td></tr>
-            <tr><th scope="row">Bewertung</th><td>Der Analyst beziffert jedes Risiko in Branchen-KPIs und Euro pro Jahr.</td></tr>
+            <tr><th scope="row">Bewertung</th><td>Der Analyst beziffert jedes Risiko in Kennzahlen der Branche (KPIs, Key Performance Indicators) und Euro pro Jahr.</td></tr>
             <tr><th scope="row">Antworten</th><td>Der Stratege schlägt Antworten vor. Sie sind dran: übernehmen.</td></tr>
             <tr><th scope="row">Zusammenfassung</th><td>Der Bericht mit der Beobachtungsliste; als PDF speichern.</td></tr>
           </tbody>
@@ -336,7 +324,7 @@
         <p class="vc-guide__lead">Die Unternehmen der Szenarien sind fiktiv, ihre eigenen Zahlen veranschaulichen nur. Was ein Szenario über die Welt sagt, etwa ein Gesetz oder ein Preis, ist echt und nennt Quelle und Lesedatum.</p>
         <ul>
           <li>Flieder markiert, was die KI geschrieben, vorgeschlagen oder geschätzt hat; Merlot markiert, wann Sie dran sind und was Sie wählen.</li>
-          <li>Ein Live‑Lauf sendet Ihre Eingaben unter Ihrem eigenen Schlüssel an die API von Anthropic. Seine Bedienelemente sagen: Sie interagieren mit einem KI-System.</li>
+          <li>Ein Live‑Lauf sendet Ihre Eingaben unter Ihrem eigenen Schlüssel an die API von Anthropic. Seine Bedienelemente sagen: Sie interagieren mit einem KI‑System.</li>
           <li>Schlüssel und Eingaben bleiben im Speicher dieses Tabs und sind weg, wenn Sie ihn schließen oder neu laden. Ein Ergebnis behalten Sie nur als Download.</li>
           <li>Nur öffentliche Informationen: Geben Sie niemals vertrauliche, personenbezogene oder anderweitig geschützte Daten ein.</li>
         </ul>
@@ -359,6 +347,25 @@
       <button type="button" class="vc-button" data-vc-guide-next data-vc-guide-done="Starten">Weiter<span class="vc-icon vc-icon--chevron-right" aria-hidden="true"></span></button>
     </footer>
   </dialog>
+
+  </main>
+
+  <footer class="vc-screen__foot">
+    <p class="vc-byline">
+      <span class="vc-byline__label" data-i18n="byline.label">Built by</span>
+      <a class="vc-byline__person" href="https://www.linkedin.com/in/victorpflueger" rel="author noopener" target="_blank">
+        <span class="vc-avatar vc-avatar--xs"><img src="vici/assets/brand/portrait-96.jpg" alt="" width="96" height="96"></span>
+        <span class="vc-byline__name">Victor Pflüger</span>
+        <img class="vc-platform-mark" src="vici/assets/marks/linkedin.png" alt="" width="840" height="779">
+        <span class="vc-visually-hidden" data-i18n="byline.linkedin"> on LinkedIn (opens in a new tab)</span>
+      </a>
+      <span class="vc-tooltip-anchor">
+        <a class="vc-byline__icon" href="https://victorpflueger.github.io/VIP/index.html" rel="author noopener" target="_blank" aria-label="Victor Pflüger's website (opens in a new tab)" data-i18n-attr="aria-label:byline.site"><span class="vc-icon vc-icon--globe" aria-hidden="true"></span></a>
+        <span class="vc-tooltip" aria-hidden="true" data-i18n="byline.siteTip">Website</span>
+      </span>
+    </p>
+    <span class="foot-data" id="foot-data" data-i18n="foot.data">Simulation: fictional companies, illustrative figures, real dated sources</span>
+  </footer>
 
   <script src="js/lang.js"></script>
 </body>

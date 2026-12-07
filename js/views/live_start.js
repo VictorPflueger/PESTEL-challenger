@@ -7,7 +7,7 @@
 
 import { h } from "../dom.js";
 import { t, tn } from "../i18n/index.js";
-import { head, cta, yourTurn, icon, withNotice } from "./common.js";
+import { claim, exhibit, cta, yourTurn, icon, withNotice } from "./common.js";
 import { ring } from "../hexagon.js";
 import { DIMENSIONS } from "../engine.js";
 import { SECTORS } from "../../data/kpis.js";
@@ -84,23 +84,26 @@ export function liveStartView(ctx) {
     icon("shield"),
     h("p", {}, h("strong", {}, t("live.public")), " ", t("live.where")));
   const count = inputs.factors.length;
-  const action = locked
+  const turn = locked
     ? yourTurn(t("live.turn.locked"), cta(t("next.scan"), () => handlers.go(1)))
     : yourTurn(count ? tn("live.turn", count) : t("live.turn.none"), withNotice(cta(t("live.cta"), handlers.liveStart, { attention: false })));
   return {
-    story: [
-      head(t("live.title"), t("live.lead")),
-      h("div", { class: "panel live-form" },
-        notice,
-        locked ? h("p", { class: "live-locked" }, icon("info"), h("span", {}, t("live.locked"))) : null,
-        company,
-        factors,
-        h("div", { class: "live-actions" },
-          h("button", { type: "button", class: "vc-button vc-button--ghost", id: "btn-back-sim", on: { click: handlers.backToSimulation } }, icon("chevron-left"), t("live.back")),
-          h("button", { type: "button", class: "vc-button vc-button--ghost live-clear", id: "btn-clear", on: { click: handlers.clear } }, icon("trash"), t("live.clear")))),
-      action,
+    claim: claim(t("live.title"), t("live.lead"), t("live.mark")),
+    relation: t("panel.relation"),
+    exhibits: [
+      exhibit({ step: 1, n: 1, panel: t("panel.story"), caption: t("ex.live.form"), source: t("src.live.form"), cls: "ex-story",
+        body: h("div", { class: "live-form" },
+          notice,
+          locked ? h("p", { class: "live-locked" }, icon("info"), h("span", {}, t("live.locked"))) : null,
+          company,
+          factors,
+          h("div", { class: "live-actions" },
+            h("button", { type: "button", class: "vc-button vc-button--ghost", id: "btn-back-sim", on: { click: handlers.backToSimulation } }, icon("chevron-left"), t("live.back")),
+            h("button", { type: "button", class: "vc-button vc-button--ghost live-clear", id: "btn-clear", on: { click: handlers.clear } }, icon("trash"), t("live.clear")))) }),
+      exhibit({ step: 1, n: 2, panel: t("panel.ring"), caption: t("ex.ring", { company: run.company.name }), source: t("src.ring.live"), cls: "ex-ring",
+        body: ring(run, 0, { selected: null }) }),
     ],
-    side: ring(run, 0, { selected: null }),
+    turn,
   };
 }
 

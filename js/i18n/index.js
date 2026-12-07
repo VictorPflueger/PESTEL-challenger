@@ -1,6 +1,6 @@
 // Both languages. English opens every first visit, whatever the browser's language; German is one click
 // away (brief §5.11). The choice: ?lang=de or ?lang=en in the address wins and becomes the stored choice;
-// otherwise the stored choice (localStorage "pestel.lang"); otherwise English. <html lang> follows. A
+// otherwise the stored choice ("pestel.lang", kept by js/lang.js); otherwise English. <html lang> follows. A
 // change re-renders every view through onLang(), without a reload.
 //
 // Every string a person reads lives in en.js and de.js under the same keys. Values may hold placeholders
@@ -10,7 +10,6 @@
 // page, one per language, as Vici's guide expects.
 // Adapted from the Sovereignty Assessment 2.0.0: the storage key, the log prefix, and no Diagnostics.
 
-import { STORAGE } from "../config.js";
 import EN from "./en.js";
 import DE from "./de.js";
 
@@ -22,11 +21,15 @@ let lang = "en";
 const listeners = new Set();
 const missing = new Set();
 
+// js/lang.js is the one file of the tool that touches the browser's storage (Vici 2.0's rule): it reads the
+// choice before anything else runs and offers PestelLang.stored() and PestelLang.store() for the rest. Without
+// it (a test outside the page) nothing is remembered.
+const keeper = () => globalThis.PestelLang || null;
 function readStored() {
-  try { return localStorage.getItem(STORAGE.lang); } catch { return null; }
+  return keeper()?.stored?.() ?? null;
 }
 function store(value) {
-  try { localStorage.setItem(STORAGE.lang, value); } catch { /* storage blocked: the choice lasts this page only */ }
+  keeper()?.store?.(value);
 }
 
 /**

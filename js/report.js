@@ -128,7 +128,7 @@ function cover(run, o, { H, live, notice, fill }) {
     ["report.meta.language", t(`lang.name.${lang}`)],
   ].filter(Boolean);
   return h("section", { class: "vc-report__page vc-report__cover report-cover", "aria-labelledby": `${id}-title`, dataset: { page: "cover" } },
-    h("p", { class: "vc-report__brand" }, h("span", { class: "vc-cell vc-cell--sm vc-cell--lilac", "aria-hidden": "true" }, icon("radar")), APP.name),
+    h("p", { class: "vc-report__brand" }, h("span", { class: "vc-icon vc-icon--radar vc-icon--sm", "aria-hidden": "true" }), APP.name),
     h("div", { class: "vc-report__heading" },
       H(0, { class: "vc-report__title", id: `${id}-title` }, t("report.title", { company: run.company.name })),
       run.summary?.headline ? h("p", { class: "vc-report__subtitle" }, fill(run.summary.headline)) : null,

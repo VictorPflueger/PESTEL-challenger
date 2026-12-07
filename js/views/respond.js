@@ -5,7 +5,7 @@
 
 import { h } from "../dom.js";
 import { t } from "../i18n/index.js";
-import { head, cta, yourTurn, icon, withNotice, aiMark } from "./common.js";
+import { claim, exhibit, cta, yourTurn, icon, withNotice, aiMark } from "./common.js";
 import { uncheckedTag } from "../hexagon.js";
 import { kindName, effortName, timeName, ratingLine, estimateWords, dimName } from "../plain.js";
 import * as R from "../run.js";
@@ -80,17 +80,18 @@ export function respondView(ctx) {
     pressure: t("fig.pressure", { n: preview.after.pressure.length }),
   });
   // In a live run, adopting sends the Writer's request, so the AI notice stands beside the button.
-  const adopt = cta(t("respond.cta"), handlers.adopt, { attention: !ctx.play.on });
-  const action = run.decided && (run.mode !== "live" || run.summary)
+  const adopt = cta(t("respond.cta"), handlers.adopt, { attention: true });
+  const turn = run.decided && (run.mode !== "live" || run.summary)
     ? yourTurn(t("respond.turn.done"), cta(t("next.summary"), () => handlers.go(5)))
     : yourTurn(moved, run.mode === "live" ? withNotice(adopt) : adopt);
+  const figure = t("respond.mark", { n: pressing });
   return {
-    story: [
-      head(pressing ? t("respond.title", { n: pressing }) : t("respond.title.none"), t("respond.lead")),
-      h("div", { class: "panel decide" }, list, detail),
-      action,
+    claim: claim(pressing ? t("respond.title", { n: pressing }) : t("respond.title.none"), t("respond.lead"), pressing ? figure : null),
+    exhibits: [
+      exhibit({ step: 5, n: 1, caption: t("ex.respond", { n: factors.length }), source: t("src.respond"), cls: "ex-respond",
+        body: h("div", { class: "decide" }, list, detail) }),
     ],
-    side: null,
+    turn,
     layout: "full",
   };
 }

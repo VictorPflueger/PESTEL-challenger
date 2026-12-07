@@ -8,7 +8,7 @@
 
 import { h } from "../dom.js";
 import { t } from "../i18n/index.js";
-import { head, icon, withNotice, downloads } from "./common.js";
+import { claim, exhibit, storyFoot, icon, withNotice, downloads } from "./common.js";
 import { ring } from "../hexagon.js";
 import { apiMessage } from "../api_messages.js";
 import { fmtCost, fmtClock } from "../format.js";
@@ -52,24 +52,27 @@ export function workView(ctx) {
   const { run, handlers, live } = ctx;
   const agent = run.working.agent;
   const step = AGENT_STEP[agent];
+  const abort = h("button", { type: "button", class: "vc-button vc-button--secondary work-abort", id: "btn-abort", on: { click: handlers.abort } }, icon("stop"), t("work.abort"));
   return {
-    story: [
-      head(t(`work.title.${agent}`, { company: run.company.name }), t(`work.${agent}`)),
-      h("div", { class: "panel work" },
-        h("section", { class: "work-card", "aria-labelledby": "work-agent" },
-          h("p", { class: "work-agent", id: "work-agent" },
-            h("span", { class: "vc-cell vc-cell--lilac vc-cell--sm work-cell", "aria-hidden": "true" }, icon("sparkle")),
-            h("span", { class: "work-role" }, t(`agent.${agent}`)),
-            h("span", { class: "vc-tag vc-tag--sm vc-tag--feature" }, t("item.ai"))),
-          workFigures(run),
-          h("p", { class: "work-note", id: "work-note", "aria-live": "polite" }, live.note || "")),
-        progress(run, agent),
-        h("p", { class: "work-hint" }, icon("info"), h("span", {}, t("work.hint")))),
-      h("div", { class: "story-foot" },
-        h("button", { type: "button", class: "vc-button vc-button--secondary work-abort", id: "btn-abort", on: { click: handlers.abort } }, icon("stop"), t("work.abort"))),
+    claim: claim(t(`work.title.${agent}`, { company: run.company.name }), t(`work.${agent}`), t(`agent.${agent}`)),
+    exhibits: [
+      exhibit({ step: step + 1, n: 1, panel: t("panel.story"), caption: t("ex.work", { agent: t(`agent.${agent}`) }), source: t("src.work"), cls: "ex-story",
+        body: h("div", { class: "work" },
+          h("section", { class: "work-card", "aria-labelledby": "work-agent" },
+            h("p", { class: "work-agent", id: "work-agent" },
+              h("span", { class: "work-cell", "aria-hidden": "true" }, icon("sparkle")),
+              h("span", { class: "work-role" }, t(`agent.${agent}`)),
+              h("span", { class: "vc-tag vc-tag--sm vc-tag--feature" }, t("item.ai"))),
+            workFigures(run),
+            h("p", { class: "work-note", id: "work-note", "aria-live": "polite" }, live.note || "")),
+          progress(run, agent),
+          h("p", { class: "work-hint" }, icon("info"), h("span", {}, t("work.hint")))) }),
+      // Once the person has adopted the responses, the ring shows where they leave the company, as the tiles do.
+      exhibit({ step: step + 1, n: 2, panel: t("panel.ring"), caption: t("ex.ring", { company: run.company.name }), source: t("src.ring"), cls: "ex-ring",
+        body: ring(run, run.decided ? 5 : Math.max(0, step - 1), { selected: null }) }),
     ],
-    // Once the person has adopted the responses, the ring shows where they leave the company, as the tiles do.
-    side: ring(run, run.decided ? 5 : Math.max(0, step - 1), { selected: null }),
+    // While the agent works, the bar's one action is Abort: the run moves on when the agent is done, never by a timer.
+    turn: { ...storyFoot(abort, t("work.wait")), title: t("work.turn") },
   };
 }
 
@@ -103,31 +106,33 @@ export function stopView(ctx) {
   const s = run.stopped;
   const step = s.agent ? AGENT_STEP[s.agent] : 1;
   const final = run.requests >= MAX_REQUESTS;
+  const goOn = final ? null : withNotice(h("button", { type: "button", class: "vc-button cta", id: "btn-cta", on: { click: handlers.goOn } }, t(s.reason === "checks" ? "stop.goOn.thorough" : "stop.goOn"), icon("chevron-right")));
+  const back = h("button", { type: "button", class: "vc-button vc-button--ghost", id: "btn-back-sim", on: { click: handlers.backToSimulation } }, icon("chevron-left"), t("live.back"));
   return {
-    story: [
-      head(w.title, t(run.scan || run.signals?.length ? "stop.lead" : "stop.lead.none")),
-      h("div", { class: "panel stop" },
-        h("div", { class: `vc-alert vc-alert--${w.tone} stop-alert`, role: "alert" },
-          icon(w.tone === "danger" ? "error" : "warning"),
-          h("div", { class: "stop-body" },
-            h("p", { class: "stop-message" }, w.message),
-            [].concat(w.next || []).filter(Boolean).map((x) => h("p", {}, x)),
-            s.problems?.length ? h("details", { class: "stop-problems" },
-              h("summary", {}, t("stop.problems")),
-              h("ul", {}, s.problems.map((p) => h("li", {}, p)))) : null)),
-        // A run that has used all its requests cannot go on: what is done leaves with the person, or a new run
-        // starts from the form.
-        h("p", { class: "stop-kept" }, t(final ? "stop.kept.final" : "stop.kept", { spent: fmtCost(run.spend.eur) })),
-        // What is done leaves as a report that says on every page where the run stopped (brief §5.5).
-        ctx.report?.can ? (() => {
-          const { pdf, files } = downloads(handlers, { handoff: ctx.report.handoff, primary: false });
-          return h("div", { class: "stop-downloads" }, h("p", { class: "stop-downloads-title" }, t("stop.download")), h("p", { class: "report-file-actions" }, pdf), files);
-        })() : null),
-      h("div", { class: "story-foot stop-actions" },
-        h("button", { type: "button", class: "vc-button vc-button--ghost", id: "btn-back-sim", on: { click: handlers.backToSimulation } }, icon("chevron-left"), t("live.back")),
-        final ? null : withNotice(h("button", { type: "button", class: "vc-button cta", id: "btn-cta", on: { click: handlers.goOn } }, t(s.reason === "checks" ? "stop.goOn.thorough" : "stop.goOn"), icon("chevron-right")))),
+    claim: claim(w.title, t(run.scan || run.signals?.length ? "stop.lead" : "stop.lead.none")),
+    exhibits: [
+      exhibit({ step: step + 1, n: 1, panel: t("panel.story"), caption: t("ex.stop"), source: t("src.stop", { spent: fmtCost(run.spend.eur) }), cls: "ex-story",
+        body: h("div", { class: "stop" },
+          h("div", { class: `vc-alert vc-alert--${w.tone} stop-alert`, role: "alert" },
+            icon(w.tone === "danger" ? "error" : "warning"),
+            h("div", { class: "stop-body" },
+              h("p", { class: "stop-message" }, w.message),
+              [].concat(w.next || []).filter(Boolean).map((x) => h("p", {}, x)),
+              s.problems?.length ? h("details", { class: "stop-problems" },
+                h("summary", {}, t("stop.problems")),
+                h("ul", {}, s.problems.map((p) => h("li", {}, p)))) : null)),
+          // A run that has used all its requests cannot go on: what is done leaves with the person, or a new run
+          // starts from the form.
+          h("p", { class: "stop-kept" }, t(final ? "stop.kept.final" : "stop.kept", { spent: fmtCost(run.spend.eur) })),
+          // What is done leaves as a report that says on every page where the run stopped (brief §5.5).
+          ctx.report?.can ? (() => {
+            const { pdf, files } = downloads(handlers, { handoff: ctx.report.handoff, primary: false });
+            return h("div", { class: "stop-downloads" }, h("p", { class: "stop-downloads-title" }, t("stop.download")), h("p", { class: "report-file-actions" }, pdf), files);
+          })() : null) }),
+      // Once the person has adopted the responses, the ring shows where they leave the company, as the tiles do.
+      exhibit({ step: step + 1, n: 2, panel: t("panel.ring"), caption: t("ex.ring", { company: run.company.name }), source: t("src.ring"), cls: "ex-ring",
+        body: ring(run, run.decided ? 5 : Math.max(0, step - 1), { selected: null }) }),
     ],
-    // Once the person has adopted the responses, the ring shows where they leave the company, as the tiles do.
-    side: ring(run, run.decided ? 5 : Math.max(0, step - 1), { selected: null }),
+    turn: { title: t("turn.title"), text: t(final ? "stop.turn.final" : "stop.turn"), action: goOn || back, extra: goOn ? back : null, decide: true },
   };
 }

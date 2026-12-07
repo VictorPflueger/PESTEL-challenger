@@ -5,7 +5,7 @@
 
 import { h } from "../dom.js";
 import { t } from "../i18n/index.js";
-import { head, yourTurn, icon, downloads } from "./common.js";
+import { claim, exhibit, yourTurn, icon, downloads, aiMark } from "./common.js";
 import { ring } from "../hexagon.js";
 import { renderFacts } from "../facts.js";
 import * as R from "../run.js";
@@ -19,19 +19,23 @@ export function summaryView(ctx) {
   const headline = run.summary ? renderFacts(run.summary.headline, values).replace(/\{\{fact:[^}]+\}\}/g, t("fig.none")) : t("summary.title.none");
   const report = reportDocument(run, { lang, today: ctx.today, estimate: ctx.estimate, id: "report", level: 2 });
   const { pdf, files } = downloads(handlers);
-  const bar = yourTurn(h("span", { id: "pdf-hint" }, t(live ? "summary.turn.live" : "summary.turn")), pdf, [
+  const turn = yourTurn(h("span", { id: "pdf-hint" }, t(live ? "summary.turn.live" : "summary.turn")), pdf, [
     files,
     live ? h("p", { class: "live-save" },
       h("button", { type: "button", class: "vc-button vc-button--ghost", id: "btn-save-run", "aria-describedby": "save-run-note", on: { click: handlers.saveRun } }, icon("download"), t("summary.save")),
       h("span", { class: "vc-help", id: "save-run-note" }, t("summary.save.note"))) : null,
   ]);
-  bar.classList.add("report-turn");
+  // The claim is the Writer's headline, its figures from the engine: the first of them takes the highlighter.
+  const figure = Object.values(values).map(String).filter((v) => v && /\d/.test(v)).sort((a, b) => headline.indexOf(a) - headline.indexOf(b)).find((v) => headline.includes(v)) || null;
   return {
-    story: [
-      head(headline, t("summary.lead")),
-      h("div", { class: "panel summary report-panel" }, report),
-      bar,
+    claim: claim(headline, t("summary.lead"), figure),
+    claimAi: run.summary ? aiMark(t("summary.ai")) : null,
+    exhibits: [
+      exhibit({ step: 6, n: 1, panel: t("panel.story"), caption: t("ex.report"), source: t(live ? "src.report.live" : "src.report"), cls: "ex-story ex-report",
+        body: h("div", { class: "summary report-panel" }, report) }),
+      exhibit({ step: 6, n: 2, panel: t("panel.ring"), caption: t("ex.ring", { company: run.company.name }), source: t("src.ring.after"), cls: "ex-ring",
+        body: ring(run, 5, { selected: ctx.ui.dim, onSelect: null }) }),
     ],
-    side: ring(run, 5, { selected: ctx.ui.dim, onSelect: null }),
+    turn,
   };
 }
