@@ -186,11 +186,11 @@ const nameProblems = (page) => page.evaluate(() => {
   await page.waitForFunction(() => document.documentElement.dataset.ready === "true");
   // Focus: a button whose focus ring is taken away, through the CSS object model the page's policy allows.
   await page.evaluate(() => {
-    const b = document.getElementById("btn-play");
+    const b = document.getElementById("btn-run-live");
     b.style.setProperty("outline", "none", "important");
     b.style.setProperty("box-shadow", "none", "important");
   });
-  const toPlay = await tabTo(page, "#btn-play");
+  const toPlay = await tabTo(page, "#btn-run-live");
   const planted = toPlay ? await focusShows(page, await focused(page)) : { shows: true };
   const toCta = await tabTo(page, "#btn-cta");
   const clean = toCta ? await focusShows(page, await focused(page)) : { shows: false };
@@ -284,7 +284,7 @@ const nameProblems = (page) => page.evaluate(() => {
   const named = problems.filter((p) => /has no name|is used|points to|alt text|dialog without|no language/.test(p));
   check(!named.length, `names: every control has a name, every id is unique and every reference resolves, in the guide and on every step${named.length ? `; ${named.slice(0, 4).join("; ")}` : ""}`);
   // The method dialog: its own Tab round.
-  const toMethod = await tabTo(page, "#btn-method, [aria-controls='method'], button[data-vc-dialog-open='method'], .header-actions button:has(.vc-icon--book)");
+  const toMethod = await tabTo(page, "#btn-method, [aria-controls='method'], button[data-vc-dialog-open='method'], .vc-header__actions button:has(.vc-icon--book)");
   if (toMethod) {
     await page.keyboard.press("Enter");
     await page.waitForSelector("dialog[open]", { timeout: 4000 }).catch(() => {});
@@ -402,7 +402,7 @@ const nameProblems = (page) => page.evaluate(() => {
     await motionAfter(page, `after ${step}`, seen);
     if (step === "respond") { await page.click("#btn-cta").catch(() => {}); await motionAfter(page, "on to the Summary", seen); }
   }
-  await page.click(".header-actions button:has(.vc-icon--book)").catch(() => {});
+  await page.click(".vc-header__actions button:has(.vc-icon--book)").catch(() => {});
   await motionAfter(page, "the method dialog", seen);
   await page.keyboard.press("Escape");
   await motionAfter(page, "the method dialog closing", seen);

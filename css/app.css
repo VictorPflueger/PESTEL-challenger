@@ -36,6 +36,7 @@ html { font-size: clamp(100%, 0.48vw + 50%, 112.5%); }
 /* Below 1500 px the band shows the current step's name and the others' numbers, as Vici does on a narrow
    band; every name stays for screen readers. */
 @media (max-width: 1499px) {
+  .app-band .steps .vc-step__button { min-inline-size: 40px; justify-content: center; }
   .app-band .steps .vc-step:not(.vc-step--current) .vc-step__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 /* While the page starts, the band's controls take their state without a transition, so a German visitor
@@ -84,6 +85,10 @@ html:not([data-ready="true"]) .app-band :is(.vc-button, .vc-icon-button, .vc-tag
 .from-file-title { font-size: var(--vc-font-size-2xl); }
 .from-file p { margin: 0; }
 .from-file a { display: inline-block; padding-block: 10px; margin-block: -10px; }
+
+/* The body scrolls, so the browser makes it a stop of the Tab order (arrow keys then scroll the exhibits);
+   focused, it shows Vici's ring inside its edge. */
+.stage:focus-visible { outline: var(--vc-stroke-focus) solid var(--vc-focus); outline-offset: calc(-1 * var(--vc-stroke-focus)); }
 
 /* ---------------------------------------------------------------- the decision bar */
 
@@ -331,6 +336,12 @@ html:not([data-ready="true"]) .app-band :is(.vc-button, .vc-icon-button, .vc-tag
 /* Floated, the legend leaves the fieldset's border and takes its place in the grid, beside the choice. */
 .vc-live__setting > legend { float: left; margin: 0; }
 .vc-live__setting > .vc-help { grid-column: 1 / -1; }
+/* On a laptop screen shared at 1280 × 720, every part of the live-run dialog shows without scrolling, in
+   German too: the header and each part sit a little closer. */
+@media (max-height: 820px) {
+  #live-dialog .vc-dialog__header { padding-block-start: var(--vc-space-3); }
+  #live-dialog .vc-live__part { gap: var(--vc-space-1); }
+}
 .live-key-status:empty { display: none; }
 .live-frame { display: flex; gap: 8px; align-items: flex-start; }
 .live-frame[hidden] { display: none; }
@@ -381,6 +392,11 @@ html:not([data-ready="true"]) .app-band :is(.vc-button, .vc-icon-button, .vc-tag
   .ring { --vc-ring-size: 12rem; }
   .matrix .vc-risk__grid { grid-template-rows: repeat(5, minmax(2rem, auto)) auto; }
   .matrix .vc-chart__subtitle { display: none; }
+  /* The markers stand beside the cell's score rather than under it, so a row is as high as its largest
+     marker; the exhibit's caption already names the chart, so its own title steps aside. */
+  .matrix .vc-risk__cell { gap: var(--vc-space-hair); padding: var(--vc-space-1) 0.75rem var(--vc-space-1) var(--vc-space-1); }
+  .ex-matrix .matrix > figcaption { display: none; } /* still names the figure through aria-labelledby */
+  .matrix.vc-risk { gap: var(--vc-space-2); }
   .option { padding: 8px 12px; }
   .option-body { gap: 2px; }
   .option-step, .option-meta, .opt-effect, .opt-watch { font-size: var(--vc-font-size-xs); line-height: 1.3; }

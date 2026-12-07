@@ -29,7 +29,7 @@ const partInView = (page, id, part = "public") => page.evaluate(([id, part]) => 
   let box = note.parentElement;
   while (box && box !== document.body && !(/(auto|scroll)/.test(getComputedStyle(box).overflowY) && box.scrollHeight > box.clientHeight)) box = box.parentElement;
   const area = (box && box !== document.body ? box : document.documentElement).getBoundingClientRect();
-  const bar = document.querySelector(".turn-bar")?.getBoundingClientRect();
+  const bar = document.getElementById("turn")?.getBoundingClientRect();
   const bottom = Math.min(area.bottom, bar ? bar.top : innerHeight, innerHeight);
   const n = note.getBoundingClientRect();
   const f = field.getBoundingClientRect();

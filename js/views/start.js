@@ -35,7 +35,7 @@ export function startView(ctx) {
   const live = withNotice(h("button", { type: "button", class: "vc-button vc-button--secondary", id: "btn-run-live", on: { click: handlers.runLive } }, icon("zap"), t("start.live")));
   const turn = ctx.reached === 0
     ? yourTurn(t("start.turn"), cta(t("start.cta"), handlers.start, { attention: true }), live)
-    : storyFoot(cta(t("next.scan"), () => handlers.go(1)));
+    : { ...storyFoot(cta(t("next.scan"), () => handlers.go(1))), extra: live };
   const stake = R.figures(run, { decided: false }).before;
   const figure = money(stake.atStake, ctx.lang);
   return {

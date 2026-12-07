@@ -30,11 +30,11 @@ try {
   await p.click('.vc-step[data-step="start"] .vc-step__button');
 
   // Run it live from a Start scrolled down to its button: the form opens at its top, the notice in view.
-  await p.$eval(".panel", (el) => { el.scrollTop = el.scrollHeight; });
+  await p.$eval("#stage", (el) => { el.scrollTop = el.scrollHeight; }); // Vici 2.0: the body scrolls
   await p.click("#btn-run-live");
   await p.waitForSelector("#live-name");
-  const top = await p.$eval(".panel", (el) => el.scrollTop);
-  const notice = await p.$eval(".panel .public-note", (el) => { const r = el.getBoundingClientRect(); const pr = el.closest(".panel").getBoundingClientRect(); return r.top >= pr.top - 1; }).catch(() => false);
+  const top = await p.$eval("#stage", (el) => el.scrollTop);
+  const notice = await p.$eval("#stage .public-note", (el) => { const r = el.getBoundingClientRect(); const pr = el.closest("#stage").getBoundingClientRect(); return r.top >= pr.top - 1; }).catch(() => false);
   check(top === 0 && notice, `the form opens at its top with the notice in view (scrolled ${top} px)`);
 
   await fillForm(p);
@@ -46,7 +46,7 @@ try {
   const cost = await tile(p, "cost");
   check(stake.value === "…" && /after Assess/.test(stake.note) && pressure.value === "…" && /after the scan/.test(pressure.note), `before the run the figures say what they wait for ("${stake.note}", "${pressure.note}")`);
   check(/^€0\.00$/.test(cost.value) && /spent of your €0\.50 cap/.test(cost.note), `the session cost starts at nothing against the cap ("${cost.value}", "${cost.note}")`);
-  check(await p.$eval("#btn-play", (b) => b.disabled), "Play is off in a live run");
+  check(!(await p.$("#btn-play")), "a live run has no Play either: nothing moves on by itself");
 
   // The wait, held at the Scanner.
   const release = t.net.holdAt(0);
@@ -62,7 +62,7 @@ try {
   check(sent === "1 of at most 10", `the request counts as soon as it goes out ("${sent}")`);
   check(!(await p.$(".work-steps")), "with one agent at work, no list of agents repeats its name");
   const role = await text(p, ".work-role");
-  const lead = await text(p, ".story-lead");
+  const lead = await text(p, "#claim-sub");
   const t0 = await text(p, ".work-time");
   await p.waitForTimeout(2100);
   const t1 = await text(p, ".work-time");
@@ -122,7 +122,7 @@ try {
   check(await p.$eval("#live-current", (e) => e.hidden), "and forgets the key");
   check(/Your last run in this tab: €0\.\d\d in under a minute/.test(await text(p, "#live-estimate")), `the estimate shows what the last run cost and took ("${await text(p, "#live-estimate")}")`);
 } catch (e) {
-  check(false, `live flow: ${e.message.split("\n")[0]}`);
+  check(false, `live flow: ${e.message.split("\n").slice(0, 3).join(" / ")}`);
 }
 const problems = await pageProblems(t);
 check(!problems.length, `no page error, policy violation or protocol fault${problems.length ? `: ${problems.slice(0, 3).join("; ")}` : ""}`);

@@ -365,7 +365,7 @@ export default {
   "live.notice.noSignals": "Der Scout fand keine Nachricht, die ein Suchergebnis belegt, also arbeitete der Scanner ohne Signale.",
 
   "dlg.title": "Live laufen lassen",
-  "dlg.key": "Ihr Schlüssel für die API (Programmierschnittstelle) von Claude",
+  "dlg.key": "Ihr Claude‑Schlüssel",
   "dlg.key.show": "Schlüssel zeigen",
   "dlg.key.hide": "Schlüssel verbergen",
   "dlg.key.note": "Er bleibt im Speicher dieses Tabs, bis Sie ihn schließen oder neu laden. Nutzen Sie einen Workspace mit monatlichem Ausgabelimit.",
@@ -664,7 +664,7 @@ export default {
   "ex.scan": "Was die Agenten unter {dim} gefunden haben, Faktor für Faktor",
   "ex.challenge.one": "Der {n} Mangel des Red Teams",
   "ex.challenge.other": "Die {n} Mängel des Red Teams, der stärkste zuerst",
-  "ex.matrix": "Jedes Risiko nach Wahrscheinlichkeit und Auswirkung, nummeriert nach dem, was es aufs Spiel setzt",
+  "ex.matrix": "Jedes Risiko nach Wahrscheinlichkeit und Auswirkung, nach Einsatz nummeriert",
   "ex.horizon": "Wann jedes Risiko eintritt",
   "ex.respond": "Eine Antwort für jeden von {n} Faktoren, die drängenden zuerst",
   "ex.report": "Der Bericht dieses Laufs, Seite für Seite",
