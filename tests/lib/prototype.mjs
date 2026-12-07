@@ -79,22 +79,22 @@ export async function hexagonTour(page, visit) {
 
 /**
  * The page icon (tests/page-icon.mjs): the icon and kind of this prototype's card on Victor's website
- * (VictorPflueger/VIP, data/prototypes.js; the card arrives with 1.0.0), the colour of that kind's cell
- * (Vici's lilac for a prototype), and favicon.svg exactly: the card's cell drawn for small sizes.
+ * (VictorPflueger/VIP, data/prototypes.js), and favicon.svg exactly: from 2.0.0 Vici 2.0's radar icon on
+ * the square merlot tile of Vici's app icon, drawn for small sizes.
  */
 export const PAGE_ICON = {
   icon: "radar",
   kind: "prototype",
-  tone: "lilac",
-  favicon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 103.92">
-  <!-- PESTEL Challenger's page icon: Vici's radar icon in a lilac hexagon cell, as on the tool's card on
-       Victor Pflüger's website (kind "prototype"). Vici's lilac 100 (#f2e9fd) and lilac 900 (#372544); the
-       icon is drawn larger and bolder than on the card so that it still reads at 16 px. -->
-  <polygon points="120,51.96 90,103.92 30,103.92 0,51.96 30,0 90,0" fill="#f2e9fd"/>
-  <g transform="translate(18 9.96) scale(3.5)" fill="none" stroke="#372544" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M21 12 L16.5 19.79 L7.5 19.79 L3 12 L7.5 4.21 L16.5 4.21 Z"/>
-    <path d="M16.5 12 L14.25 15.9 L9.75 15.9 L7.5 12 L9.75 8.1 L14.25 8.1 Z"/>
-    <path d="M12 12 L16 5.07"/>
+  tone: "merlot",
+  favicon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <!-- PESTEL Challenger's page icon: Vici 2.0's radar icon, the icon of its card on Victor Pflüger's
+       website (kind "prototype"), on the square merlot tile of Vici's app icon. Merlot 950 (#250010) and
+       the band's text (#faf5f5); the icon is drawn a little bolder than in the set, centred on the tile,
+       so that it still reads at 16 px. -->
+  <path d="M0 0H120V120H0Z" fill="#250010"/>
+  <g transform="translate(6 6) scale(4.5)" fill="none" stroke="#faf5f5" stroke-width="2.2" stroke-linecap="butt" stroke-linejoin="miter">
+    <path d="M3 3 H21 V21 H3 Z M12 3 V21 M3 12 H21 M12 12 L18.5 5.5"/>
+    <path d="M14.5 14.5 H16.5 V16.5 H14.5 Z" fill="#faf5f5" stroke="none"/>
   </g>
 </svg>
 `

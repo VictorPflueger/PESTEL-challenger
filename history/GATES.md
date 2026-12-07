@@ -70,5 +70,5 @@ Run from the repository's root with ViciDesign at bc5a0e6c168528a2f8efdf2c28bbff
 - [x] G14: the pull request's CI is green
   EVIDENCE: 2026-12-07, PR #7 at 0ff1b3f: tests workflow success (actions runs 47922485500 and 47922469706)
 
-- [ ] G15: after the merge, https://victorpflueger.github.io/PESTEL-challenger/ serves version 2.0.0 and the live-site workflow passes
-  EVIDENCE: pending
+- [x] G15: after the merge, https://victorpflueger.github.io/PESTEL-challenger/ serves version 2.0.0 and the live-site workflow passes
+  EVIDENCE: 2026-12-07, after PR #7 (54ca476) and PR #8 (6ba944e): the live-site workflow passed on 6ba944e (run 47935899238): 63 files as served equal the checkout, which holds APP.version 2.0.0, and the page starts and plays in English and German

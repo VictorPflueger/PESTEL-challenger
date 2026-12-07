@@ -58,7 +58,7 @@ recommendations with PLAN.md on 23 November 2026.
 | ID | Decision | In use |
 |---|---|---|
 | D1 | Name and subtitle | "PESTEL Challenger"; the page title says "outside forces, put to the test" |
-| D2 | Icon | Vici's radar icon: bare in the 2.0 band, and in the lilac cell of the page icon, as the website's card draws it until the card moves to 2.0 |
+| D2 | Icon | Vici 2.0's radar icon, the card's: bare in the band, and on the square merlot tile of Vici's app icon as the page icon |
 | D3 | Languages | English and German from version 0.1.0 |
 | D4 | Default setting and cap | Balanced and €0.50 |
 | D5 | Web research | Off by default, with a visible switch that recommends it |
