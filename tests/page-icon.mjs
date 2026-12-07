@@ -1,9 +1,8 @@
-// The page icon: a prototype's mark is the icon its card shows on Victor's website, a Vici icon in a
-// hexagon cell in the colour of the card's kind (lilac for a prototype, teal for a tech-showcase).
-//   favicon   favicon.svg is exactly the card's cell drawn for small sizes (byte for byte);
+// The page icon: a prototype's mark is the icon its card shows on Victor's website, in Vici 2.0's form.
+//   favicon   favicon.svg is exactly Vici 2.0's icon on the square merlot tile of Vici's app icon, drawn for
+//             small sizes (byte for byte);
 //   page      the band's brand (vc-header__brand) shows the card's icon, hidden from screen readers, beside
-//             the name; Vici 2.0 draws it bare, without the 1.x cell. The favicon keeps the card's cell, as
-//             the card on the website still draws it;
+//             the name; Vici 2.0 draws it bare, without the 1.x cell;
 //   website   when a checkout of the website (VictorPflueger/VIP) sits next to this repository and its
 //             data/prototypes.js lists this prototype, the card gives it the same icon and kind. The card
 //             arrives with 1.0.0 (brief §13); until then that part is skipped and says so. If the card
@@ -24,7 +23,7 @@ const read = (f) => readFileSync(path.join(APP_ROOT, f), "utf8");
 // favicon.svg, byte for byte.
 const favicon = read("favicon.svg");
 check(favicon === PAGE_ICON.favicon, `favicon.svg is exactly the ${PAGE_ICON.tone} cell with the ${PAGE_ICON.icon} icon${favicon === PAGE_ICON.favicon ? "" : ` (${favicon.length} bytes, expected ${PAGE_ICON.favicon.length})`}`);
-check(/<polygon points="120,51\.96 90,103\.92 30,103\.92 0,51\.96 30,0 90,0" fill="#f2e9fd"\/>/.test(favicon) && /stroke="#372544"/.test(favicon), "favicon.svg draws a flat-top hexagon in Vici's lilac 100 with the icon in lilac 900");
+check(/<path d="M0 0H120V120H0Z" fill="#250010"\/>/.test(favicon) && /stroke="#faf5f5"/.test(favicon) && !/<polygon|<circle|stroke-linecap="round"/.test(favicon), "favicon.svg draws Vici 2.0's radar icon in the band's text colour on a square merlot 950 tile, nothing round or hexagonal");
 const html = read("index.html");
 check(/<link rel="icon" href="favicon\.svg" type="image\/svg\+xml">/.test(html), "index.html names favicon.svg as the page's icon");
 
