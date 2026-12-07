@@ -27,6 +27,28 @@ The screenshots in `history/screens-2.0` were checked at 1920 × 1080, 1280 × 7
 - **375 px.** The band wraps onto three rows and the figures form a two-by-two grid. The page does not scroll sideways. The scenario switch scrolls inside itself, as Vici's segmented control does.
 - **No auto-advance.** Nothing moves on by itself. The idle suite proves this on every step for 30 s.
 
+## Design review skills
+
+These skills ran on the 36 screenshots and the code: impeccable (audit and critique), unslop, design:accessibility-review, ux-design:ux-heuristics, ux-design:refactoring-ui, and a cold look. They found 15 items. Ten are fixed. Five are kept on purpose, each for the reason below.
+
+| # | Skill | Finding | Answer |
+|---|---|---|---|
+| D1 | ux-heuristics, cold look | On Scan and Challenge, the key figures show the analysis's result while the claim tells the step's story | Kept. The brief puts the answer first: the key figures show the analysis before anything runs, and Start's sentence says so |
+| D2 | refactoring-ui, accessibility | The chosen option's pink matched the danger tone | Fixed: the choice is the merlot frame on a plain surface |
+| D3 | unslop | The first bar of Most at stake is merlot | Kept. It is Vici's `is-point`, the exhibit's one point |
+| D4 | impeccable | The matrix's key named two marker sizes, and the matrix draws three | Fixed: the key adds the middle size with its euro range |
+| D5 | accessibility | The attention outline shows only on some steps | Kept. Vici's `vc-attention` marks the steps where the person must decide (Start, Scan, Respond), and the keyboard focus ring is a different colour |
+| D6 | impeccable | The band takes much of a phone screen | Partly fixed: the relation line is hidden below 1,000 px. The band itself is Vici's |
+| D7 | cold look | The relation line says "left" and "right" once the columns stack | Fixed: hidden below 1,000 px |
+| D8 | refactoring-ui | A gap opened between Exhibits 4.2 and 4.3 at 1920 | Fixed: the matrix's extra height goes under the right column |
+| D9 | ux-heuristics | The bar's heading is "Your turn" on some steps and "Your move" on others | Kept. This is Vici's rule: "Your turn" where the person decides, "Your move" elsewhere |
+| D10 | unslop | The fictional tag stood twice on Start | Fixed: it shows once, in the head |
+| D11 | refactoring-ui | Panel labels stand above the exhibit titles | Kept. Vici's panel rule requires a label on every panel |
+| D12 | impeccable | The HTML button's label read awkwardly once written out | Fixed: "Web page file (HTML)", "Datei als Webseite (HTML)" |
+| D13 | cold look | The Summary's headline is long | Kept. It is the recorded Writer's text, and the case stays unchanged |
+| D14 | refactoring-ui | One word was left alone on the bar's second line | Fixed: `text-wrap: pretty` |
+| D15 | impeccable | Duplicate CSS rules and a no-op ternary | Fixed |
+
 ## Partner review
 
 - **Story.** The case, the figures and the talk track are those of 1.0.1, so the five-minute demo still lands on €3.8m to €2.2m and readiness 51 to 72.

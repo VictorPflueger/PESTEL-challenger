@@ -21,7 +21,6 @@ export function startView(ctx) {
       h("span", {}, sc.company.name))));
   const company = h("div", { class: "company" },
     h("p", { class: "company-tags" },
-      h("span", { class: "vc-tag vc-tag--sm fictional" }, icon("info"), t("start.fictional")),
       h("span", { class: "as-of" }, t("start.asOf", { date: fmtDate(run.as_of) })),
       old ? h("span", { class: "vc-tag vc-tag--sm vc-tag--warning" }, icon("clock"), t("start.update")) : null,
       run.research ? null : h("span", { class: "vc-tag vc-tag--sm" }, t("start.noResearch"))),

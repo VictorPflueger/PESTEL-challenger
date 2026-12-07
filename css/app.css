@@ -72,6 +72,9 @@ html:not([data-ready="true"]) .app-band :is(.vc-button, .vc-icon-button, .vc-tag
 .stage[data-layout="full"] { --vc-screen-split: minmax(0, 1fr); }
 .stage[data-layout="assess"] { --vc-screen-split: minmax(0, 7fr) minmax(0, 5fr); }
 .stage[data-layout="assess"] > .ex-matrix { grid-row: span 2; }
+/* The matrix's extra height goes under the right column, not between its two exhibits. */
+.stage[data-layout="assess"] { grid-template-rows: auto 1fr; }
+.stage[data-layout="assess"] > :not(.ex-matrix) { align-self: start; }
 .exhibit-body { display: grid; gap: 14px; min-width: 0; }
 .ex-ring .exhibit-body { justify-items: center; }
 .ring { --vc-ring-size: 15rem; }
@@ -190,10 +193,9 @@ html:not([data-ready="true"]) .app-band :is(.vc-button, .vc-icon-button, .vc-tag
 .decide-text { font-size: var(--vc-font-size-sm); line-height: 1.3; }
 .decide-choice { color: var(--vc-accent-text); font-size: var(--vc-font-size-xs); font-weight: var(--vc-weight-semibold); }
 .decide-detail { display: grid; gap: 10px; min-width: 0; }
-.decide-head { display: grid; gap: 4px; }
 .decide-head > * { margin: 0; }
 .decide-count { display: flex; align-items: center; gap: 6px; color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); white-space: nowrap; }
-.decide-head { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+.decide-head { display: grid; gap: 4px; grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
 .decide-head > .decide-title { grid-column: 1; grid-row: 1; }
 .decide-head > .decide-meta { grid-column: 1 / -1; }
 .decide-head > .decide-count { grid-column: 2; grid-row: 1; }
@@ -210,7 +212,8 @@ html:not([data-ready="true"]) .app-band :is(.vc-button, .vc-icon-button, .vc-tag
 /* The radio covers its whole option, unseen; as in Vici's segmented control it takes square corners. */
 .option input { position: absolute; opacity: 0; inset: 0; margin: 0; appearance: none; border-radius: 0; cursor: pointer; }
 .option:has(input:focus-visible) { outline: var(--vc-stroke-focus) solid var(--vc-focus); outline-offset: 2px; }
-.option[data-chosen="true"] { border-color: var(--vc-accent); box-shadow: inset 0 0 0 2px var(--vc-accent); background: var(--vc-surface-selected); }
+/* The choice is the merlot frame alone, so it never reads as the danger tone of "Under pressure". */
+.option[data-chosen="true"] { border-color: var(--vc-accent); box-shadow: inset 0 0 0 2px var(--vc-accent); background: var(--vc-surface); }
 .option-body { display: grid; gap: 4px; min-width: 0; }
 .option-body > * { margin: 0; }
 .option-kind { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; color: var(--vc-text-muted); font-size: var(--vc-font-size-xs); font-weight: var(--vc-weight-semibold); }
@@ -342,10 +345,8 @@ html:not([data-ready="true"]) .app-band :is(.vc-button, .vc-icon-button, .vc-tag
   #live-dialog .vc-dialog__header { padding-block-start: var(--vc-space-3); }
   #live-dialog .vc-live__part { gap: var(--vc-space-1); }
 }
-.live-key-status:empty { display: none; }
 .live-frame { display: flex; gap: 8px; align-items: flex-start; }
 .live-frame[hidden] { display: none; }
-.mode-tag[data-mode="live"] { --_bg: var(--vc-info-bg); --_fg: var(--vc-info-text); border-color: var(--vc-info-border); }
 
 /* ---------------------------------------------------------------- the method */
 
@@ -408,6 +409,7 @@ html:not([data-ready="true"]) .app-band :is(.vc-button, .vc-icon-button, .vc-tag
 }
 @media (max-width: 1199px) {
   .stage[data-layout="assess"] > .ex-matrix { grid-row: auto; }
+  .stage[data-layout="assess"] { grid-template-rows: none; }
 }
 @media (max-width: 999px) {
   .kpis.vc-figures { flex-wrap: wrap; }
@@ -426,3 +428,8 @@ html:not([data-ready="true"]) .app-band :is(.vc-button, .vc-icon-button, .vc-tag
 @media (forced-colors: active) {
   .option[data-chosen="true"], .decide-item[aria-pressed="true"] { outline: 3px solid Highlight; }
 }
+
+/* Review of 2.0.0: the relation's "left" and "right" hold only while the exhibits stand side by side; the
+   decision bar's sentence never leaves one word alone; Assess's right column keeps to its content. */
+@media (max-width: 999px) { .claim-relation { display: none; } }
+.vc-turn__text, #turn-ask { text-wrap: pretty; }
