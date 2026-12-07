@@ -4,6 +4,7 @@
  * head with the step's claim and the four key figures; the body with the step's numbered exhibits, the
  * analysis on the left and the six outside forces on the right; the decision bar; the foot with the byline.
  * These rules only size and place the tool's own parts inside that frame.
+ * Adapted from the Sovereignty Assessment 2.0.0 (35c0dea) up to 1.0.1; rewritten for Vici 2.0 in 2.0.0.
  *
  * Vici sits in cascade layers, so these unlayered rules refine it without !important. They use Vici's
  * semantic tokens and type scale, which switch with the theme. What each colour means (DESIGN.md):

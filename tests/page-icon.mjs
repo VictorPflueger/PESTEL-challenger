@@ -1,7 +1,9 @@
 // The page icon: a prototype's mark is the icon its card shows on Victor's website, a Vici icon in a
 // hexagon cell in the colour of the card's kind (lilac for a prototype, teal for a tech-showcase).
 //   favicon   favicon.svg is exactly the card's cell drawn for small sizes (byte for byte);
-//   page      the header shows that cell with Vici's classes, hidden from screen readers, beside the name;
+//   page      the band's brand (vc-header__brand) shows the card's icon, hidden from screen readers, beside
+//             the name; Vici 2.0 draws it bare, without the 1.x cell. The favicon keeps the card's cell, as
+//             the card on the website still draws it;
 //   website   when a checkout of the website (VictorPflueger/VIP) sits next to this repository and its
 //             data/prototypes.js lists this prototype, the card gives it the same icon and kind. The card
 //             arrives with 1.0.0 (brief §13); until then that part is skipped and says so. If the card
@@ -26,25 +28,26 @@ check(/<polygon points="120,51\.96 90,103\.92 30,103\.92 0,51\.96 30,0 90,0" fil
 const html = read("index.html");
 check(/<link rel="icon" href="favicon\.svg" type="image\/svg\+xml">/.test(html), "index.html names favicon.svg as the page's icon");
 
-/** The page's hexagon cells in a stretch of markup: [{ classes, icon, hidden }]. */
-function cells(markup) {
+/** The brand's icons in a stretch of markup: [{ classes, icon, hidden }]. Vici 2.0 draws the icon beside
+ *  the name bare, without the hexagon cell of 1.x (vc-header__brand in the band). */
+function icons(markup) {
   const out = [];
-  for (const m of markup.matchAll(/<span\b([^>]*)>\s*<span class="vc-icon vc-icon--([a-z0-9-]+)"><\/span>\s*<\/span>/g)) {
-    const attrs = m[1];
-    const classes = ((attrs.match(/\bclass="([^"]*)"/) || [])[1] || "").split(/\s+/).filter(Boolean);
-    if (classes.includes("vc-cell")) out.push({ classes, icon: m[2], hidden: /\baria-hidden="true"/.test(attrs) });
+  for (const m of markup.matchAll(/<span\b([^>]*\bclass="([^"]*\bvc-icon\b[^"]*)"[^>]*)><\/span>/g)) {
+    const classes = m[2].split(/\s+/).filter(Boolean);
+    const icon = (classes.find((c) => c.startsWith("vc-icon--")) || "").slice("vc-icon--".length);
+    out.push({ classes, icon, hidden: /\baria-hidden="true"/.test(m[1]) });
   }
   return out;
 }
-const brand = (html.match(/<div class="brand">[\s\S]*?<\/div>/) || [])[0] || "";
-const want = (c) => c.icon === PAGE_ICON.icon && c.hidden && c.classes.length === 2 && c.classes.includes("vc-cell") && c.classes.includes(`vc-cell--${PAGE_ICON.tone}`);
-const inHeader = cells(brand);
-check(inHeader.length === 1 && want(inHeader[0]), `the header's brand shows the cell: vc-cell vc-cell--${PAGE_ICON.tone} with vc-icon--${PAGE_ICON.icon}, hidden from screen readers (${JSON.stringify(inHeader)})`);
-check(new RegExp(`class="brand-name">${NAME}<`).test(brand), `the header keeps the name "${NAME}" beside the cell`);
+const brand = (html.match(/<span class="vc-header__brand">[\s\S]*?<\/span>[^<]*<\/span>/) || [])[0] || "";
+const want = (c) => c.icon === PAGE_ICON.icon && c.hidden && c.classes.length === 2;
+const inHeader = icons(brand);
+check(inHeader.length === 1 && want(inHeader[0]), `the band's brand shows the card's icon: vc-icon vc-icon--${PAGE_ICON.icon}, hidden from screen readers (${JSON.stringify(inHeader)})`);
+check(new RegExp(`aria-hidden="true"></span>${NAME}</span>$`).test(brand), `the band keeps the name "${NAME}" right after the icon`);
 
-// The negative control: the same checks on a planted header with the wrong icon and a visible cell fail.
-const planted = cells('<div class="brand"><span class="vc-cell vc-cell--teal"><span class="vc-icon vc-icon--honeycomb"></span></span></div>');
-check(planted.length === 1 && !want(planted[0]), "control: a header cell with another icon, tone or no aria-hidden is refused");
+// The negative control: the same checks on a planted brand with the wrong icon and a visible icon fail.
+const planted = icons('<span class="vc-header__brand"><span class="vc-icon vc-icon--honeycomb"></span>Other</span>');
+check(planted.length === 1 && !want(planted[0]), "control: a brand icon of another kind or without aria-hidden is refused");
 
 // The website's card, when its checkout sits next to this repository and lists this prototype.
 const site = ["VIP", "vip"].map((d) => path.resolve(APP_ROOT, "..", d, "data", "prototypes.js")).find((f) => existsSync(f));
